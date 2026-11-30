@@ -63,7 +63,13 @@ export default (settings) => ({
 		this.handler.on('loaded', (response) => this.onSuccess(response));
 		this.handler.on('failed', (status, message) => this.onError(status, message));
 
-		const button = this.$el.querySelector('*[type="submit"]');
+		let formId = this.$el.getAttribute('id');
+
+		let button = this.$el.querySelector('*[type="submit"]');
+
+		if (!button && formId) {
+			button = document.querySelector(`*[form="${formId}"]`);
+		}
 
 		if (button) {
 			this.submitButton = button;
@@ -325,3 +331,4 @@ export default (settings) => ({
 		};
 	},
 });
+
