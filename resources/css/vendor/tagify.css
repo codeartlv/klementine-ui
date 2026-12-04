@@ -1,0 +1,260 @@
+/*
+ * Tagify, themed with Web Awesome tokens.
+ *
+ * Tagify copies the original input's class onto the element it renders, so
+ * `.form-element-autocomplete` is the field box and `.tagify` stays the
+ * library namespace. Metrics and tokens follow `wa-tag-input` / `wa-tag`, so
+ * the field matches the native form controls and reacts to theme swaps
+ * (`.wa-light` / `.wa-dark`) and to variant scopes (`.wa-brand`, ...).
+ */
+
+.form-element-autocomplete {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	align-content: center;
+	gap: var(--wa-space-2xs);
+	width: 100%;
+	min-height: var(--wa-form-control-height);
+	padding: 0 var(--wa-form-control-padding-inline);
+	background-color: var(--wa-form-control-background-color);
+	color: var(--wa-form-control-value-color);
+	border-color: var(--wa-form-control-border-color);
+	border-style: var(--wa-form-control-border-style);
+	border-width: var(--wa-form-control-border-width);
+	border-radius: var(--wa-form-control-border-radius);
+	font-family: inherit;
+	font-size: var(--wa-form-control-value-font-size, 1em);
+	font-weight: var(--wa-form-control-value-font-weight);
+	line-height: var(--wa-form-control-value-line-height);
+	vertical-align: middle;
+	cursor: text;
+	outline: var(--wa-focus-ring-style) var(--wa-focus-ring-width) transparent;
+	outline-offset: var(--wa-focus-ring-offset);
+	transition:
+		background-color var(--wa-transition-normal),
+		border-color var(--wa-transition-normal),
+		outline-color var(--wa-transition-fast);
+	transition-timing-function: var(--wa-transition-easing);
+
+	/* Same tighter padding wa-tag-input uses once tags sit inside the box. */
+	&:has(.tagify__tag) {
+		--_padding-with-tags: calc(
+			var(--wa-form-control-height) * 0.1 - var(--wa-form-control-border-width)
+		);
+
+		padding-block: var(--_padding-with-tags);
+		padding-inline-start: var(--_padding-with-tags);
+	}
+
+	&.tagify--focus {
+		outline-color: var(--wa-color-focus);
+	}
+
+	&.tagify--invalid {
+		--wa-form-control-border-color: var(--wa-color-danger-border-loud);
+		--wa-color-focus: var(--wa-color-danger-fill-loud);
+	}
+
+	&[disabled],
+	&[readonly] {
+		cursor: default;
+	}
+
+	&[disabled] {
+		opacity: 0.5;
+	}
+}
+
+/* Library variables, mapped to tokens so tags follow the theme. */
+.tagify {
+	--tags-border-color: var(--wa-form-control-border-color);
+	--tags-hover-border-color: var(--wa-form-control-border-color);
+	--tags-focus-border-color: var(--wa-form-control-border-color);
+	--tags-disabled-bg: var(--wa-color-surface-lowered);
+
+	--tag-border-radius: var(--wa-border-radius-s);
+	--tag-bg: var(--wa-color-fill-normal, var(--wa-color-neutral-fill-normal));
+	/* Badges keep their fill on hover; the remove button carries the affordance. */
+	--tag-hover: var(--wa-color-fill-normal, var(--wa-color-neutral-fill-normal));
+	--tag-text-color: var(--wa-color-on-normal, var(--wa-color-neutral-on-normal));
+	--tag-text-color--edit: var(--wa-color-on-normal, var(--wa-color-neutral-on-normal));
+	--tag-pad: 0;
+	--tag-invalid-color: var(--wa-color-danger-border-normal);
+	--tag-invalid-bg: var(--wa-color-danger-fill-normal);
+	--tag-remove-bg: var(--wa-color-danger-fill-normal);
+	--tag-remove-btn-color: currentColor;
+	--tag-remove-btn-bg: transparent;
+	--tag-remove-btn-bg--hover: transparent;
+
+	--input-color: var(--wa-form-control-value-color);
+	--placeholder-color: var(--wa-form-control-placeholder-color);
+	--placeholder-color-focus: var(--wa-form-control-placeholder-color);
+}
+
+/* Tags look like `wa-badge appearance="filled-outlined"` in the neutral variant. */
+.form-element-autocomplete .tagify__tag {
+	align-items: center;
+	gap: 0.375em;
+	height: calc(var(--wa-form-control-height) * 0.8);
+	margin: 0;
+	padding-inline: 0.625em;
+	background-color: var(--tag-bg);
+	border: var(--wa-border-width-s) var(--wa-border-style)
+		var(--wa-color-border-normal, var(--wa-color-neutral-border-normal));
+	border-radius: var(--tag-border-radius);
+	color: var(--tag-text-color);
+	font-size: max(var(--wa-font-size-3xs), 0.75em);
+	font-weight: var(--wa-font-weight-semibold);
+	line-height: 1;
+	cursor: default;
+	transition:
+		background-color var(--wa-transition-normal),
+		border-color var(--wa-transition-normal);
+	transition-timing-function: var(--wa-transition-easing);
+
+	/*
+	 * The library paints the pill with an inset shadow on this pseudo element.
+	 * A real background on the tag follows the tokens (and the theme) instead.
+	 */
+	> div {
+		align-items: center;
+		min-width: 0;
+		padding: 0;
+		background: none;
+
+		&::before {
+			content: none;
+		}
+	}
+
+	&:focus-visible {
+		outline: var(--wa-focus-ring);
+		outline-offset: calc(-1 * var(--wa-focus-ring-width));
+	}
+
+	/* A value that is not part of the whitelist: a danger filled-outlined badge. */
+	&.tagify--notAllowed,
+	&.tagify--notAllowed:hover {
+		background-color: var(--wa-color-danger-fill-normal);
+		border-color: var(--wa-color-danger-border-normal);
+		color: var(--wa-color-danger-on-normal);
+
+		> div > span {
+			opacity: 1;
+		}
+	}
+}
+
+.form-element-autocomplete .tagify__tag__removeBtn {
+	width: 1em;
+	height: 1em;
+	margin: 0;
+	padding: 0;
+	background: transparent;
+	border-radius: var(--wa-border-radius-circle);
+	color: currentColor;
+	font-family: inherit;
+	font-size: 1em;
+	line-height: 1;
+
+	&:hover {
+		background: transparent;
+		color: color-mix(in oklab, currentColor, var(--wa-color-mix-hover));
+	}
+
+	&:active {
+		color: color-mix(in oklab, currentColor, var(--wa-color-mix-active));
+	}
+}
+
+/* Signal the removal on the whole tag, like Tagify's default red highlight. */
+.form-element-autocomplete .tagify__tag:has(.tagify__tag__removeBtn:hover) {
+	background-color: var(--wa-color-danger-fill-normal);
+	border-color: var(--wa-color-danger-border-normal);
+	color: var(--wa-color-danger-on-normal);
+}
+
+.form-element-autocomplete .tagify__input {
+	flex: 1 1 8ch;
+	min-width: 8ch;
+	margin: 0;
+	padding: 0;
+	color: inherit;
+	line-height: var(--wa-form-control-value-line-height);
+
+	&::before {
+		color: var(--placeholder-color);
+	}
+}
+
+.form-element-autocomplete:has(.tagify__tag) .tagify__input {
+	padding-inline-start: 0.5em;
+}
+
+/* Loading indicators, drawn with the same colors as wa-spinner. */
+.form-element-autocomplete.tagify--loading .tagify__input::after,
+.form-element-autocomplete .tagify__tag--loading::after {
+	border-width: var(--wa-border-width-m);
+	border-color: var(--wa-color-brand-fill-loud) var(--wa-color-neutral-fill-normal)
+		var(--wa-color-neutral-fill-normal);
+}
+
+.tagify__dropdown {
+	margin-block-start: var(--wa-space-2xs);
+	background-color: var(--wa-color-surface-raised);
+	color: var(--wa-color-text-normal);
+	border: var(--wa-border-width-s) var(--wa-border-style)
+		var(--wa-color-neutral-border-quiet);
+	border-radius: var(--wa-border-radius-m);
+	box-shadow: var(--wa-shadow-m);
+	transform: none;
+
+	&[dir='rtl'] {
+		transform: translateX(-100%);
+	}
+
+	&[placement='top'] {
+		margin-block-start: 0;
+		transform: translateY(calc(-100% - var(--wa-space-2xs)));
+	}
+}
+
+.tagify__dropdown__wrapper {
+	padding: var(--wa-space-2xs);
+	background: transparent;
+	color: inherit;
+	border: 0;
+	box-shadow: none;
+	font-size: var(--wa-font-size-s);
+	line-height: var(--wa-line-height-condensed);
+}
+
+.tagify__dropdown__item {
+	margin: 0;
+	padding: var(--wa-space-xs) var(--wa-space-s);
+	color: inherit;
+	border-radius: var(--wa-border-radius-s);
+	line-height: var(--wa-line-height-condensed);
+	transition:
+		background-color var(--wa-transition-fast),
+		color var(--wa-transition-fast);
+}
+
+.tagify__dropdown__item--active {
+	background-color: var(--wa-color-brand-fill-quiet);
+	color: var(--wa-color-brand-on-quiet);
+}
+
+.tagify__dropdown__item--selected::before {
+	inset-inline-start: var(--wa-space-s);
+}
+
+.tagify__dropdown__footer {
+	margin-top: 0;
+	padding: var(--wa-space-xs) var(--wa-space-s);
+	color: var(--wa-color-text-quiet);
+	font-size: var(--wa-font-size-xs);
+	opacity: 1;
+}
+

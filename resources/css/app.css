@@ -5,6 +5,7 @@
 
 /* --- Vendor layer --- */
 @import '@awesome.me/webawesome/dist/styles/webawesome.css' layer(vendor);
+@import '@yaireo/tagify/dist/tagify.css' layer(vendor);
 @import 'vanilla-calendar-pro/styles/index.css' layer(vendor);
 
 /* --- Theme layer --- */
@@ -27,3 +28,4 @@
 
 /* --- Override layer --- */
 @import 'vendor/vanilla-calendar-pro.css' layer(overrides);
+@import 'vendor/tagify.css' layer(overrides);

@@ -71,6 +71,7 @@ class KlementineUiServiceProvider extends ServiceProvider
 			'radio' => \Codeart\Klementine\View\Components\Radio::class,
 			'select' => \Codeart\Klementine\View\Components\Select\Select::class,
 			'textarea' => \Codeart\Klementine\View\Components\Textarea::class,
+			'tags' => \Codeart\Klementine\View\Components\Tag\Tags::class,
 			'uploader' => \Codeart\Klementine\View\Components\Uploader\Uploader::class,
 		];
 
