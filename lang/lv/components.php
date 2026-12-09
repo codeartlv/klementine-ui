@@ -12,6 +12,13 @@ return [
 			'mixed' => 'Lielie un mazie burti',
 		],
 	],
+	'form' => [
+		'error_title' => 'Kļūda',
+	],
+	'overlay' => [
+		'error_title' => 'Kļūda',
+		'close' => 'Aizvērt',
+	],
 	'uploader' => [
 		'upload_placeholder_single' => 'Augšupielādēt failu',
 		'upload_placeholder' => 'Augšupielādēt failus',

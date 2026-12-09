@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { EventEmitter, element, attributes, addSpinner } from '../helpers.js';
+import { EventEmitter, element, attributes, addSpinner, translate } from '../helpers.js';
 
 import button from '../ui-components/button.js';
 import callout from '../ui-components/callout.js';
@@ -134,11 +134,13 @@ export default class OverlayLoader {
 	}
 
 	#buildErrorOverlay(message) {
-		const overlayEl = overlayShell(this.#tagName, { label: 'Error' });
+		const overlayEl = overlayShell(this.#tagName, {
+			label: translate('klementine-ui::components.overlay.error_title', 'Error'),
+		});
 		overlayEl.appendChild(callout({ message, variant: 'danger' }));
 
 		const closeBtn = button({
-			label: 'Close',
+			label: translate('klementine-ui::components.overlay.close', 'Close'),
 			variant: 'brand',
 			[`data-${this.#cssPrefix}`]: 'close',
 		});

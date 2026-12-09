@@ -1,3 +1,7 @@
+@props([
+	'hint' => null,
+])
+
 @php
 	$tagValueId = 'tags_'.uniqid();
 
@@ -12,5 +16,10 @@
 
 @endphp
 
-<input x-cloak x-data="tags({{ \Illuminate\Support\Js::from($params) }})" {{ $attributes }} name="{{$name}}" label="{{$label}}" type="text" />
-<script data-id="{{$tagValueId}}" type="application/ld+json">@json($value)</script>
+<div class="form-element">
+	<input x-cloak x-data="tags({{ \Illuminate\Support\Js::from($params) }})" {{ $attributes }} name="{{$name}}" label="{{$label}}" type="text" />
+	<script data-id="{{$tagValueId}}" type="application/ld+json">@json($value)</script>
+	@if ($hint)
+		<div class="form-hint">{{ $hint }}</div>
+	@endif
+</div>

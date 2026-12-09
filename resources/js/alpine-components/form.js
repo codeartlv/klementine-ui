@@ -263,7 +263,7 @@ export default (settings) => ({
 
 			const errorCallout = callout({
 				variant: 'danger',
-				title: 'Error',
+				title: this.errorTitle(),
 				message: globalMessages.join('<br />'),
 			});
 
@@ -304,6 +304,25 @@ export default (settings) => ({
 				waitForScrollEnd(targetY).then(addBrrrr);
 			}
 		}
+	},
+
+	errorTitle() {
+		const fromDom = this.$el?.dataset?.errorTitle?.trim();
+
+		if (fromDom) {
+			return fromDom;
+		}
+
+		if (typeof window.trans === 'function') {
+			const key = 'klementine-ui::components.form.error_title';
+			const translated = window.trans(key);
+
+			if (translated && translated !== key) {
+				return translated;
+			}
+		}
+
+		return 'Error';
 	},
 
 	findControl(name) {

@@ -1,7 +1,7 @@
 {
     "name": "codeartlv/klementine-ui",
     "type": "library",
-	"version": "0.3.20",
+	"version": "0.3.21",
 	"description": "A collection of UI components for Laravel applications.",
 	"license": "MIT",
     "autoload": {

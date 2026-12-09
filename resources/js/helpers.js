@@ -155,3 +155,18 @@ export function randomString(length) {
 	}
 	return str;
 }
+
+/**
+ * Resolve a UI string via window.trans when available, otherwise the fallback.
+ */
+export function translate(key, fallback) {
+	if (typeof window.trans === 'function') {
+		const translated = window.trans(key);
+
+		if (translated && translated !== key) {
+			return translated;
+		}
+	}
+
+	return fallback;
+}

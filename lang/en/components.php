@@ -12,6 +12,13 @@ return [
 			'mixed' => 'Upper and lower case characters',
 		],
 	],
+	'form' => [
+		'error_title' => 'Error',
+	],
+	'overlay' => [
+		'error_title' => 'Error',
+		'close' => 'Close',
+	],
 	'uploader' => [
 		'upload_placeholder_single' => 'Select file',
 		'upload_placeholder' => 'Select files',
