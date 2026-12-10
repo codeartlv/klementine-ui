@@ -6,7 +6,8 @@ use Illuminate\Contracts\Support\Arrayable;
 
 /**
  * One suggestion. `value` is the label shown in the list.
- * `data.id` is the stored key, and any extra fields are merged into `data`.
+ * `data.id` is the stored key; pass extra fields in `$data` for clients
+ * (they arrive on the `autocomplete-select` event as `detail.data`).
  *
  * @implements Arrayable<string, mixed>
  */

@@ -1,15 +1,22 @@
 import autoComplete from '@tarekraafat/autocomplete.js/dist/autoComplete.js';
 
 // The results sit inside the field, so a scrolling dialog clips them.
-// A popover lifts that same box into the top layer, and anchors keep it
-// attached to the field.
-const anchored = typeof CSS !== 'undefined' && CSS.supports('width: anchor-size(width)');
+// A popover lifts that same box into the top layer. Position it from the
+// owning wa-input's box — CSS anchors are easy to attach to the wrong
+// field when several autocompletes share one dialog.
+const popoverResults = typeof HTMLElement !== 'undefined'
+	&& typeof HTMLElement.prototype.showPopover === 'function';
 let anchorSerial = 0;
 
 export default (source = '', minLength = 1, noResults = '', lookup = false, selected = '') => ({
 	engine: null,
 	lookup: Boolean(lookup),
 	selectedId: selected == null ? '' : String(selected),
+	anchorId: null,
+	inputEl: null,
+	onResultsOpen: null,
+	onResultsClose: null,
+	onReposition: null,
 
 	async init() {
 		const field = this.$refs.field;
@@ -31,17 +38,39 @@ export default (source = '', minLength = 1, noResults = '', lookup = false, sele
 			return;
 		}
 
+		this.inputEl = input;
+
 		const threshold = Number(minLength) > 0 ? Number(minLength) : 1;
 
 		if (this.lookup && this.selectedId !== '') {
 			input.readOnly = true;
 		}
 
-		if (anchored) {
-			this.anchorName = `--autocomplete-${++anchorSerial}`;
-			this.$root.querySelector('.autocomplete__field')?.style.setProperty('anchor-name', this.anchorName);
-			this.onResultsOpen = () => this.presentResults();
-			this.onResultsClose = () => this.dismissResults();
+		if (popoverResults) {
+			this.anchorId = `autocomplete-anchor-${++anchorSerial}`;
+
+			if (!field.id) {
+				field.id = this.anchorId;
+			} else {
+				this.anchorId = field.id;
+			}
+
+			results.setAttribute('anchor', this.anchorId);
+			this.onResultsOpen = (event) => {
+				if (event.target !== input) {
+					return;
+				}
+
+				this.presentResults();
+			};
+			this.onResultsClose = (event) => {
+				if (event.target !== input) {
+					return;
+				}
+
+				this.dismissResults();
+			};
+			this.onReposition = () => this.syncResultsPosition();
 			input.addEventListener('open', this.onResultsOpen);
 			input.addEventListener('close', this.onResultsClose);
 		}
@@ -170,7 +199,9 @@ export default (source = '', minLength = 1, noResults = '', lookup = false, sele
 			return;
 		}
 
-		const data = suggestion.data && typeof suggestion.data === 'object' ? suggestion.data : {};
+		const data = suggestion.data && typeof suggestion.data === 'object'
+			? { ...suggestion.data }
+			: {};
 		let next;
 
 		if (this.lookup) {
@@ -206,8 +237,20 @@ export default (source = '', minLength = 1, noResults = '', lookup = false, sele
 		}
 
 		if (announce) {
-			this.$dispatch('autocomplete-select', suggestion);
+			this.emitSelect(suggestion.value, data);
 		}
+	},
+
+	/**
+	 * Notify listeners with the chosen label and any custom entry data.
+	 */
+	emitSelect(value, data) {
+		const payload = {
+			value: value == null ? '' : String(value),
+			data: data && typeof data === 'object' ? data : {},
+		};
+
+		this.$dispatch('autocomplete-select', payload);
 	},
 
 	clearSelection() {
@@ -244,19 +287,44 @@ export default (source = '', minLength = 1, noResults = '', lookup = false, sele
 		}
 	},
 
-	presentResults() {
+	syncResultsPosition() {
+		const field = this.$refs.field;
 		const results = this.$refs.results;
 
-		if (!(results instanceof HTMLElement)) {
+		if (!(field instanceof HTMLElement) || !(results instanceof HTMLElement)) {
 			return;
 		}
 
-		results.style.setProperty('position-anchor', this.anchorName);
+		if (!results.matches(':popover-open')) {
+			return;
+		}
+
+		const rect = field.getBoundingClientRect();
+		const gap = 4;
+
+		results.style.top = `${Math.round(rect.bottom + gap)}px`;
+		results.style.left = `${Math.round(rect.left)}px`;
+		results.style.width = `${Math.round(rect.width)}px`;
+	},
+
+	presentResults() {
+		const results = this.$refs.results;
+		const field = this.$refs.field;
+
+		if (!(results instanceof HTMLElement) || !(field instanceof HTMLElement)) {
+			return;
+		}
+
 		results.popover = 'manual';
+		results.dataset.autocompleteOwner = this.anchorId || '';
 
 		if (!results.matches(':popover-open')) {
 			results.showPopover();
 		}
+
+		this.syncResultsPosition();
+		window.addEventListener('resize', this.onReposition);
+		document.addEventListener('scroll', this.onReposition, true);
 	},
 
 	dismissResults() {
@@ -265,18 +333,29 @@ export default (source = '', minLength = 1, noResults = '', lookup = false, sele
 		if (results instanceof HTMLElement && results.matches(':popover-open')) {
 			results.hidePopover();
 		}
+
+		if (this.onReposition) {
+			window.removeEventListener('resize', this.onReposition);
+			document.removeEventListener('scroll', this.onReposition, true);
+		}
 	},
 
 	destroy() {
-		const input = this.$refs.field?.shadowRoot?.querySelector('input');
+		const input = this.inputEl;
 
 		if (input instanceof HTMLInputElement) {
-			input.removeEventListener('open', this.onResultsOpen);
-			input.removeEventListener('close', this.onResultsClose);
+			if (this.onResultsOpen) {
+				input.removeEventListener('open', this.onResultsOpen);
+			}
+
+			if (this.onResultsClose) {
+				input.removeEventListener('close', this.onResultsClose);
+			}
 		}
 
 		this.dismissResults();
 		this.engine?.unInit?.();
 		this.engine = null;
+		this.inputEl = null;
 	},
 });
