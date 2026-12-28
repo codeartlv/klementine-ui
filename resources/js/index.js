@@ -1,6 +1,7 @@
 import Alpine from 'alpinejs';
 import axios from 'axios';
 import { Datepicker, Dialog, Drawer, Menu } from 'bootstrap';
+import { configureIcons, hydrateIcons } from './ui-components/icon.js';
 
 export class KlementineUI {
 	static #instance = null;
@@ -63,6 +64,12 @@ export class KlementineUI {
 		return this;
 	}
 
+	configureIcons(options = {}) {
+		configureIcons(options);
+
+		return this;
+	}
+
 	setupAxios() {
 		window.axios = axios;
 		window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
@@ -75,6 +82,8 @@ export class KlementineUI {
 	}
 
 	initBootstrap(root = document) {
+		hydrateIcons(root);
+
 		root.querySelectorAll('[data-bs-toggle="datepicker"]').forEach((element) => {
 			Datepicker.getOrCreateInstance(element);
 		});
@@ -98,6 +107,11 @@ export class KlementineUI {
 		}
 
 		this.started = true;
+
+		document.addEventListener('htmx:afterSwap', (event) => {
+			const target = event.detail?.target;
+			hydrateIcons(target instanceof Element ? target : document);
+		});
 
 		Promise.all(this.componentPromises).then(() => {
 			this.setupCallbacks.forEach((callback) => callback(window.Alpine));

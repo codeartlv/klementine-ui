@@ -33,6 +33,10 @@ This creates `config/klementine.php`:
 ```php
 return [
     'component_prefix' => 'ui', // Blade tags become <x-ui-button>, <x-ui-input>, etc.
+    'icons' => [
+        'library' => 'bootstrap', // bootstrap|svg
+        'prefix' => 'icon-',
+    ],
 ];
 ```
 
@@ -80,6 +84,18 @@ KlementineUI.configureAlpine((Alpine) => {
 });
 
 KlementineUI.start();
+```
+
+To use a custom SVG sprite instead of Bootstrap Icons, import the sprite and switch the library:
+
+```js
+import 'virtual:svg-icons-register';
+import KlementineUI from '@klementine-ui/js';
+
+KlementineUI.configureIcons({
+	library: 'svg',
+	prefix: 'icon-',
+}).start();
 ```
 
 Include Vite assets in your layout:
@@ -324,7 +340,7 @@ Close buttons inside a drawer use `data-bs-dismiss="drawer"`.
 <x-ui-icon name="upload" />
 ```
 
-Icons use Bootstrap Icons names.
+By default, icons use Bootstrap Icons names. Set `klementine.icons.library` to `svg` to render sprite symbols such as `#icon-upload`. Missing SVG symbols fall back to Bootstrap Icons. Pass `{ fallback: false }` to `configureIcons()` to keep missing symbols as empty SVG icons.
 
 ### Spinner
 

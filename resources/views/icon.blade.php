@@ -3,6 +3,8 @@
 ])
 
 @php
+	$library = config('klementine.icons.library', 'bootstrap');
+	$prefix = config('klementine.icons.prefix', 'icon-');
 	$map = [
 		'xmark' => 'x',
 		'close' => 'x',
@@ -14,4 +16,10 @@
 	$icon = $map[$name] ?? $name;
 @endphp
 
-<i {{ $attributes->class(['bi', 'bi-'.$icon]) }} aria-hidden="true"></i>
+@if ($library === 'svg')
+	<svg {{ $attributes->class(['ui-icon']) }} aria-hidden="true" data-icon="{{ $name }}">
+		<use href="#{{ $prefix }}{{ $name }}"></use>
+	</svg>
+@else
+	<i {{ $attributes->class(['bi', 'bi-'.$icon]) }} aria-hidden="true"></i>
+@endif

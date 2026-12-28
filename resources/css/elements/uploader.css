@@ -22,7 +22,8 @@
 			flex-direction: column;
 			align-items: center;
 
-			.bi {
+			.bi,
+			.ui-icon {
 				font-size: 1.5rem;
 				margin-bottom: 0.75rem;
 			}
@@ -93,7 +94,8 @@
 				display: block;
 				background-size: cover;
 
-				.bi {
+				.bi,
+				.ui-icon {
 					display: none;
 				}
 			}
@@ -186,7 +188,8 @@
 
 				&.file-document {
 					.upload-file__image {
-						.bi {
+						.bi,
+						.ui-icon {
 							display: block;
 							position: absolute;
 							left: 50%;
