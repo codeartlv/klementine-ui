@@ -49,6 +49,8 @@ class KlementineUiServiceProvider extends ServiceProvider
 
 				Route::post('/form-test/error', [TestController::class, 'formTestError'])->name('form.test-error');
 				Route::post('/form-test/success', [TestController::class, 'formTestSuccess'])->name('form.test-success');
+				Route::get('/autocomplete', [TestController::class, 'autocomplete'])->name('autocomplete');
+				Route::get('/tags', [TestController::class, 'tags'])->name('tags');
 			});
 	}
 
@@ -70,6 +72,7 @@ class KlementineUiServiceProvider extends ServiceProvider
 			'password' => \Codeart\Klementine\View\Components\Password::class,
 			'radio' => \Codeart\Klementine\View\Components\Radio::class,
 			'select' => \Codeart\Klementine\View\Components\Select\Select::class,
+			'switch' => \Codeart\Klementine\View\Components\SwitchToggle::class,
 			'textarea' => \Codeart\Klementine\View\Components\Textarea::class,
 			'tags' => \Codeart\Klementine\View\Components\Tag\Tags::class,
 			'uploader' => \Codeart\Klementine\View\Components\Uploader\Uploader::class,
@@ -84,6 +87,7 @@ class KlementineUiServiceProvider extends ServiceProvider
 		$anonymousComponents = [
 			'form-group' => 'klementine-ui::form-group',
 			'icon' => 'klementine-ui::icon',
+			'spinner' => 'klementine-ui::spinner',
 			'dialog' => 'klementine-ui::dialog',
 			'drawer' => 'klementine-ui::drawer',
 		];

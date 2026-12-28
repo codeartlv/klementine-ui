@@ -120,7 +120,9 @@ export default (settings) => ({
 		this.$el.classList.add('loading', `loading-${this.settings.overlay}`);
 
 		if (this.settings.overlay === 'button' && this.submitButton) {
-			this.submitButton.setAttribute('loading', true);
+			this.submitButton.disabled = true;
+			this.submitButton.classList.add('is-loading');
+			this.submitButton.setAttribute('aria-busy', 'true');
 		} else {
 			addSpinner(this.$el);
 		}
@@ -131,7 +133,9 @@ export default (settings) => ({
 		this.$el.classList.remove('loading', `loading-${this.settings.overlay}`);
 
 		if (this.settings.overlay === 'button' && this.submitButton) {
-			this.submitButton.removeAttribute('loading');
+			this.submitButton.disabled = false;
+			this.submitButton.classList.remove('is-loading');
+			this.submitButton.removeAttribute('aria-busy');
 		} else {
 			removeSpinner(this.$el);
 		}
@@ -225,7 +229,7 @@ export default (settings) => ({
 			container.innerHTML = '';
 			container.appendChild(
 				callout({
-					variant: 'success',
+					theme: 'success',
 					message: response.message,
 				}),
 			);
@@ -262,7 +266,7 @@ export default (settings) => ({
 			container.innerHTML = '';
 
 			const errorCallout = callout({
-				variant: 'danger',
+				theme: 'danger',
 				title: this.errorTitle(),
 				message: globalMessages.join('<br />'),
 			});
@@ -336,11 +340,11 @@ export default (settings) => ({
 
 			if (!messageContainer) {
 				messageContainer = document.createElement('div');
-				messageContainer.className = 'form-hint invalid';
+				messageContainer.className = 'invalid-feedback d-block';
 				messageContainer.setAttribute('data-role', 'field.message');
 				inputControl.after(messageContainer);
 			} else {
-				messageContainer.classList.add('form-hint', 'invalid');
+				messageContainer.classList.add('invalid-feedback', 'd-block');
 			}
 		}
 

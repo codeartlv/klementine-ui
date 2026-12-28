@@ -103,7 +103,10 @@ export function addSpinner(context, size = 'md', color = 'primary') {
 	const wrapper = document.createElement('div');
 	wrapper.className = `spinner size-${size} color-${color}`;
 	wrapper.setAttribute('role', 'status');
-	wrapper.appendChild(spinner());
+	wrapper.appendChild(spinner({
+		size: size === 'xl' ? null : size,
+		theme: color === 'white' ? 'light' : 'primary',
+	}));
 
 	context.appendChild(wrapper);
 }

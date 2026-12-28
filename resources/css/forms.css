@@ -1,42 +1,22 @@
-.form-hint {
-	font-size: var(--wa-font-size-s);
-	color: var(--wa-form-control-hint-color);
-	font-weight: var(--wa-form-control-hint-font-weight);
-	line-height: var(--wa-form-control-hint-line-height);
+.form-hint,
+.form-text {
+	font-size: var(--bs-body-font-size);
+	color: var(--bs-fg-2);
+}
 
-	&.invalid {
-		color: var(--wa-color-danger-on-quiet);
-	}
+.form-hint.invalid,
+.invalid-feedback {
+	color: var(--bs-danger-fg);
 }
 
 .form-group {
 	display: flex;
 	flex-direction: column;
-	gap: var(--wa-space-s);
+	gap: var(--bs-spacer);
 }
 
-.form-control-label {
-	color: var(--wa-form-control-label-color);
-	font-weight: var(--wa-form-control-label-font-weight);
-	line-height: var(--wa-form-control-label-line-height);
-	display: block;
-	text-align: left;
-}
-
-.form-control-label,
-wa-input::part(label),
-wa-textarea::part(label),
-wa-number-input::part(label),
-wa-select::part(label) {
-	font-size: var(--wa-form-control-label-font-size);
-	margin-block-end: var(--wa-form-control-label-space-bottom);
-}
-
-
-wa-select {
-	&.has-label {
-		&::part(form-control-label) {
-			margin-bottom: var(--wa-form-control-label-space-bottom);
-		}
-	}
+.form-label.required::after {
+	content: '*';
+	color: var(--bs-danger-fg);
+	margin-left: 0.25rem;
 }

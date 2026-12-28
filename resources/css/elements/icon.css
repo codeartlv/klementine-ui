@@ -1,5 +1,3 @@
-wa-icon {
-	&::part(svg) {
-		fill: currentColor;
-	}
+.bi {
+	line-height: 1;
 }

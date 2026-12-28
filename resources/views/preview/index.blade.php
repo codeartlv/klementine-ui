@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html class="">
+<html lang="en">
 <head>
 	<meta charset="utf-8">
-	<meta http-equiv="x-ua-compatible" content="IE=edge">
-	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2, shrink-to-fit=no">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Klementine UI — Preview</title>
 
 	<meta name="csrf-token" content="{{ csrf_token() }}" />
@@ -19,7 +18,7 @@
 	<div class="container">
 		<header class="page-header">
 			<h1>Klementine UI kit</h1>
-			<wa-switch id="theme-toggle" size="l">Dark Mode</wa-switch>
+			<x-ui-switch id="theme-toggle" label="Dark Mode" />
 		</header>
 
 		@foreach ([
@@ -28,17 +27,25 @@
 			'badge',
 			'button',
 			'callout',
+			'icon',
+			'spinner',
 			'checkbox',
 			'radio',
+			'switch',
+			'accordion',
 			'dialog',
 			'drawer',
+			'label',
+			'form-group',
+			'input',
 			'select',
 			'textarea',
+			'autocomplete',
+			'tags',
 			'datepicker',
 			'password',
 			'pagination',
 			'uploader',
-			'input',
 			'form',
 		] as $component)
 			<div class="component-block">

@@ -651,7 +651,7 @@ export default class Uploader {
 		const menu = thumbnailEl.querySelector('[data-role="menu"]');
 
 		if (menu) {
-			menu.parentElement.addEventListener('show.bs.dropdown', () => {
+			menu.parentElement.addEventListener('show.bs.menu', () => {
 				this._renderOptionsInto(file, thumbnailEl);
 			});
 		}
@@ -752,7 +752,7 @@ export default class Uploader {
 		});
 
 		if (!availableEntries.length) {
-			const dropdownRoot = menu.closest('.dropdown') || menu.parentElement;
+			const dropdownRoot = menu.closest('.upload-file__menu') || menu.parentElement;
 			if (dropdownRoot) dropdownRoot.remove();
 			else menu.remove();
 			return;
@@ -766,7 +766,7 @@ export default class Uploader {
 			let optionCaption = typeof opt.caption == 'function' ? opt.caption(file) : opt.caption;
 
 			const a = document.createElement('a');
-			a.className = 'dropdown-item';
+			a.className = 'menu-item';
 			a.href = 'javascript:;';
 			a.setAttribute('data-action', key);
 

@@ -1,7 +1,7 @@
 import OverlayLoader, { overlayShell } from '../lib/overlay-loader.js';
 
 export function drawerShell(data = {}) {
-	return overlayShell('wa-drawer', data);
+	return overlayShell('drawer', data);
 }
 
 export default class Drawer extends OverlayLoader {
@@ -13,7 +13,7 @@ export default class Drawer extends OverlayLoader {
 		};
 
 		super(mergedParams, {
-			tagName: 'wa-drawer',
+			kind: 'drawer',
 			globalKey: 'ActiveDrawerInstance',
 			cssPrefix: 'drawer',
 		});
@@ -26,22 +26,17 @@ export default class Drawer extends OverlayLoader {
 			data.placement = options.placement;
 		}
 
-		if (options.contained) {
-			data.contained = true; // For boolean HTML attributes
-		}
-
 		return data;
 	}
 
 	_applyOptions(overlayEl, options) {
-		super._applyOptions(overlayEl, options);
+		const instance = super._applyOptions(overlayEl, options);
 
 		if (options.placement) {
-			overlayEl.setAttribute('placement', options.placement);
+			overlayEl.classList.remove('drawer-start', 'drawer-end', 'drawer-top', 'drawer-bottom');
+			overlayEl.classList.add(`drawer-${options.placement}`);
 		}
 
-		if (options.contained) {
-			overlayEl.setAttribute('contained', '');
-		}
+		return instance;
 	}
 }

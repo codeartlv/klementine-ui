@@ -1,32 +1,6 @@
 import Alpine from 'alpinejs';
 import axios from 'axios';
-
-import { setBasePath } from '@awesome.me/webawesome/dist/utilities/base-path.js';
-import { registerIconLibrary } from '@awesome.me/webawesome/dist/webawesome.js';
-import { patchWebAwesomeForAlpine } from './lib/webawesome-alpine.js';
-
-import '@awesome.me/webawesome/dist/components/button/button.js';
-import '@awesome.me/webawesome/dist/components/button-group/button-group.js';
-import '@awesome.me/webawesome/dist/components/icon/icon.js';
-import '@awesome.me/webawesome/dist/components/input/input.js';
-import '@awesome.me/webawesome/dist/components/divider/divider.js';
-import '@awesome.me/webawesome/dist/components/dropdown/dropdown.js';
-import '@awesome.me/webawesome/dist/components/select/select.js';
-import '@awesome.me/webawesome/dist/components/option/option.js';
-import '@awesome.me/webawesome/dist/components/checkbox/checkbox.js';
-import '@awesome.me/webawesome/dist/components/radio-group/radio-group.js';
-import '@awesome.me/webawesome/dist/components/radio/radio.js';
-import '@awesome.me/webawesome/dist/components/textarea/textarea.js';
-import '@awesome.me/webawesome/dist/components/callout/callout.js';
-import '@awesome.me/webawesome/dist/components/pagination/pagination.js';
-import '@awesome.me/webawesome/dist/components/switch/switch.js';
-import '@awesome.me/webawesome/dist/components/avatar/avatar.js';
-import '@awesome.me/webawesome/dist/components/tooltip/tooltip.js';
-import '@awesome.me/webawesome/dist/components/badge/badge.js';
-import '@awesome.me/webawesome/dist/components/spinner/spinner.js';
-import './elements/overlay.js';
-import '@awesome.me/webawesome/dist/components/accordion/accordion.js';
-import '@awesome.me/webawesome/dist/components/accordion-item/accordion-item.js';
+import { Datepicker, Dialog, Drawer, Menu } from 'bootstrap';
 
 export class KlementineUI {
 	static #instance = null;
@@ -39,7 +13,6 @@ export class KlementineUI {
 		this.started = false;
 
 		this.setupAlpine();
-		this.setupWebAwesome();
 		this.setupAxios();
 
 		KlementineUI.#instance = this;
@@ -68,8 +41,6 @@ export class KlementineUI {
 	}
 
 	setupAlpine() {
-		// *** Alpine.js Integration ***
-		// Initialize Alpine.js and set it to the global window object
 		window.Alpine = Alpine;
 		this.setupCallbacks = [];
 
@@ -92,21 +63,6 @@ export class KlementineUI {
 		return this;
 	}
 
-	configureWebAwesome(callback) {
-		callback(registerIconLibrary);
-
-		return this;
-	}
-
-	setupWebAwesome() {
-		// *** WebAwesome Integration ***
-		const webAwesomeBasePath = import.meta.env.DEV
-			? 'http://localhost:5173/build/webawesome'
-			: '/build/webawesome';
-
-		setBasePath(webAwesomeBasePath);
-	}
-
 	setupAxios() {
 		window.axios = axios;
 		window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
@@ -118,6 +74,24 @@ export class KlementineUI {
 		}
 	}
 
+	initBootstrap(root = document) {
+		root.querySelectorAll('[data-bs-toggle="datepicker"]').forEach((element) => {
+			Datepicker.getOrCreateInstance(element);
+		});
+
+		root.querySelectorAll('dialog.dialog').forEach((element) => {
+			Dialog.getOrCreateInstance(element);
+		});
+
+		root.querySelectorAll('dialog.drawer').forEach((element) => {
+			Drawer.getOrCreateInstance(element);
+		});
+
+		root.querySelectorAll('[data-bs-toggle="menu"]').forEach((element) => {
+			Menu.getOrCreateInstance(element);
+		});
+	}
+
 	start() {
 		if (this.started) {
 			return this;
@@ -126,10 +100,10 @@ export class KlementineUI {
 		this.started = true;
 
 		Promise.all(this.componentPromises).then(() => {
-			patchWebAwesomeForAlpine();
 			this.setupCallbacks.forEach((callback) => callback(window.Alpine));
 
 			window.Alpine.start();
+			this.initBootstrap();
 		});
 
 		return this;

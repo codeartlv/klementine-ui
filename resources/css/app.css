@@ -1,12 +1,9 @@
 @layer reset, vendor, theme, components, overrides;
 
-/* --- Reset layer --- */
-@import 'normalize.css' layer(reset);
-
 /* --- Vendor layer --- */
-@import '@awesome.me/webawesome/dist/styles/webawesome.css' layer(vendor);
+@import 'bootstrap/dist/css/bootstrap.css' layer(vendor);
+@import 'bootstrap-icons/font/bootstrap-icons.css' layer(vendor);
 @import '@yaireo/tagify/dist/tagify.css' layer(vendor);
-@import 'vanilla-calendar-pro/styles/index.css' layer(vendor);
 
 /* --- Theme layer --- */
 @import 'variables.css' layer(theme);
@@ -27,5 +24,4 @@
 @import 'elements/uploader.css' layer(components);
 
 /* --- Override layer --- */
-@import 'vendor/vanilla-calendar-pro.css' layer(overrides);
 @import 'vendor/tagify.css' layer(overrides);

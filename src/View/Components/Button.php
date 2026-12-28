@@ -10,7 +10,20 @@ class Button extends Component
 		public string $type = 'submit',
 		public string $label = '',
 		public bool $span = false,
+		public string $theme = 'primary',
+		public string $appearance = 'solid',
+		public ?string $size = null,
 	) {
+	}
+
+	public function sizeClass(): string
+	{
+		return match ($this->size) {
+			'xs' => 'btn-xs',
+			'sm', 's' => 'btn-sm',
+			'lg', 'l' => 'btn-lg',
+			default => '',
+		};
 	}
 
 	/**

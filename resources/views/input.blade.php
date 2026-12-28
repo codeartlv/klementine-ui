@@ -7,45 +7,49 @@
 ])
 
 @php
-
 	if(!$id) {
 		$id = 'inp'.uniqid();
 	}
-
-	$classes = [];
-
-	if ($icon_end) {
-		$classes[] = 'has-icon';
-		$classes[] = 'has-end-icon';
-	}
-
-	if (!$label) {
-		$attributes = $attributes->merge([
-			'class' => 'no-label-text'
-		]);
-	}
-
-	if ($required) {
-		$attributes = $attributes->merge([
-			'class' => 'required'
-		]);
-	}
 @endphp
 
-<div class="form-element {{implode(' ', $classes)}}">
-	<wa-input {{ $attributes }} type="{{ $type }}" label="{{$label}}" @if ($name !== '') name="{{ $name }}" @endif value="{{ $value }}" id="{{$id}}" >
-		@if($icon)
-			<wa-icon slot="start" name="{{ $icon }}"></wa-icon>
-		@endif
+<div class="form-field">
+	@if ($label)
+		<x-ui-label :text="$label" :required="$required" :for="$id" />
+	@endif
 
-		@if($icon_end)
-			<wa-icon slot="end" name="{{ $icon_end }}"></wa-icon>
-		@endif
-	</wa-input>
-
+	@if ($icon || $icon_end)
+		<div class="form-control form-adorn">
+			@if($icon)
+				<x-ui-icon :name="$icon" />
+			@endif
+			<input
+				{{ $attributes->class(['form-ghost']) }}
+				type="{{ $type }}"
+				@if ($name !== '') name="{{ $name }}" @endif
+				value="{{ $value }}"
+				id="{{ $id }}"
+				@required($required)
+			>
+			@if($icon_end)
+				<x-ui-icon :name="$icon_end" />
+			@endif
+		</div>
+	@else
+		<input
+			{{ $attributes->class(['form-control']) }}
+			type="{{ $type }}"
+			@if ($name !== '') name="{{ $name }}" @endif
+			value="{{ $value }}"
+			id="{{ $id }}"
+			@required($required)
+		>
+	@endif
 
 	@if ($hint)
-		<div class="form-hint">{{ $hint }}</div>
+		<div class="form-text">{{ $hint }}</div>
+	@endif
+
+	@if ($name !== '')
+		<div class="invalid-feedback" data-field-message="{{ $name }}"></div>
 	@endif
 </div>
-

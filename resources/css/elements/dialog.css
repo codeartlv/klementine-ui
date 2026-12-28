@@ -1,5 +1,4 @@
-wa-dialog {
-	&::part(footer) {
-		padding-top: var(--wa-space-m);
-	}
+.dialog-footer,
+.drawer-footer {
+	padding-top: var(--bs-spacer);
 }

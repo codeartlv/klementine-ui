@@ -4,7 +4,7 @@
 	left: 0;
 	width: 100%;
 	height: 100%;
-	background-color: var(--wa-color-overlay-modal);
+	background-color: color-mix(in oklch, var(--bs-fg-body) 25%, transparent);
 	display: grid;
 	place-items: center;
 	z-index: 500;

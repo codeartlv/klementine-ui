@@ -8,7 +8,19 @@ class Badge extends Component
 {
 	public function __construct(
 		public string $label = '',
+		public string $theme = 'primary',
+		public string $appearance = 'solid',
+		public bool $pill = false,
 	) {
+	}
+
+	public function appearanceClass(): string
+	{
+		return match ($this->appearance) {
+			'subtle' => 'badge-subtle',
+			'outline', 'outlined' => 'badge-outline',
+			default => '',
+		};
 	}
 
 	/**

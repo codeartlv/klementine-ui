@@ -29,4 +29,7 @@ return [
 		'no_results' => 'Nekas netika atrasts',
 		'clear' => 'Notīrīt',
 	],
+	'pagination' => [
+		'label' => 'Lapas',
+	],
 ];

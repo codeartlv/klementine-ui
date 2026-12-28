@@ -12,65 +12,27 @@
 					<th>Style</th>
 					<th>Primary</th>
 					<th>Success</th>
-					<th>Neutral</th>
+					<th>Secondary</th>
 					<th>Warning</th>
 					<th>Danger</th>
 					<th>Attribute</th>
 				</tr>
 			</thead>
 			<tbody>
-				<tr>
-					<td>Normal</td>
-					<td><x-ui-button appearance="accent" variant="brand" label="Button" /></td>
-					<td><x-ui-button appearance="accent" variant="success" label="Button" /></td>
-					<td><x-ui-button appearance="accent" variant="neutral" label="Button" /></td>
-					<td><x-ui-button appearance="accent" variant="warning" label="Button" /></td>
-					<td><x-ui-button appearance="accent" variant="danger" label="Button" /></td>
-					<td></td>
-				</tr>
-				<tr>
-					<td>Filled</td>
-					<td><x-ui-button appearance="filled" variant="brand" label="Button" /></td>
-					<td><x-ui-button appearance="filled" variant="success" label="Button" /></td>
-					<td><x-ui-button appearance="filled" variant="neutral" label="Button" /></td>
-					<td><x-ui-button appearance="filled" variant="warning" label="Button" /></td>
-					<td><x-ui-button appearance="filled" variant="danger" label="Button" /></td>
-					<td><pre>@php echo htmlspecialchars('appearance="filled"'); @endphp</pre></td>
-				</tr>
-				<tr>
-					<td>Filled outlined</td>
-					<td><x-ui-button appearance="filled-outlined" variant="brand" label="Button" /></td>
-					<td><x-ui-button appearance="filled-outlined" variant="success" label="Button" /></td>
-					<td><x-ui-button appearance="filled-outlined" variant="neutral" label="Button" /></td>
-					<td><x-ui-button appearance="filled-outlined" variant="warning" label="Button" /></td>
-					<td><x-ui-button appearance="filled-outlined" variant="danger" label="Button" /></td>
-					<td><pre>@php echo htmlspecialchars('appearance="filled-outlined"'); @endphp</pre></td>
-				</tr>
-				<tr>
-					<td>Outlined</td>
-					<td><x-ui-button appearance="outlined" variant="brand" label="Button" /></td>
-					<td><x-ui-button appearance="outlined" variant="success" label="Button" /></td>
-					<td><x-ui-button appearance="outlined" variant="neutral" label="Button" /></td>
-					<td><x-ui-button appearance="outlined" variant="warning" label="Button" /></td>
-					<td><x-ui-button appearance="outlined" variant="danger" label="Button" /></td>
-					<td><pre>@php echo htmlspecialchars('appearance="outlined"'); @endphp</pre></td>
-				</tr>
-				<tr>
-					<td>Plain</td>
-					<td><x-ui-button appearance="plain" variant="brand" label="Button" /></td>
-					<td><x-ui-button appearance="plain" variant="success" label="Button" /></td>
-					<td><x-ui-button appearance="plain" variant="neutral" label="Button" /></td>
-					<td><x-ui-button appearance="plain" variant="warning" label="Button" /></td>
-					<td><x-ui-button appearance="plain" variant="danger" label="Button" /></td>
-					<td><pre>@php echo htmlspecialchars('appearance="plain"'); @endphp</pre></td>
-				</tr>
+				@foreach (['solid', 'outline', 'subtle', 'text'] as $appearance)
+					<tr>
+						<td>{{ ucfirst($appearance) }}</td>
+						@foreach (['primary', 'success', 'secondary', 'warning', 'danger'] as $theme)
+							<td><x-ui-button :appearance="$appearance" :theme="$theme" label="Button" /></td>
+						@endforeach
+						<td><pre>@php echo htmlspecialchars('appearance="'.$appearance.'"'); @endphp</pre></td>
+					</tr>
+				@endforeach
 				<tr>
 					<td>Disabled</td>
-					<td><x-ui-button appearance="accent" variant="brand" disabled label="Button" /></td>
-					<td><x-ui-button appearance="accent" variant="success" disabled label="Button" /></td>
-					<td><x-ui-button appearance="accent" variant="neutral" disabled label="Button" /></td>
-					<td><x-ui-button appearance="accent" variant="warning" disabled label="Button" /></td>
-					<td><x-ui-button appearance="accent" variant="danger" disabled label="Button" /></td>
+					@foreach (['primary', 'success', 'secondary', 'warning', 'danger'] as $theme)
+						<td><x-ui-button appearance="solid" :theme="$theme" disabled label="Button" /></td>
+					@endforeach
 					<td><pre>@php echo htmlspecialchars('disabled'); @endphp</pre></td>
 				</tr>
 			</tbody>
@@ -90,28 +52,23 @@
 			<tbody>
 				<tr>
 					<td>Extra small</td>
-					<td><x-ui-button appearance="accent" variant="brand" size="xs" label="Button" /></td>
+					<td><x-ui-button appearance="solid" theme="primary" size="xs" label="Button" /></td>
 					<td><pre>@php echo htmlspecialchars('size="xs"'); @endphp</pre></td>
 				</tr>
 				<tr>
 					<td>Small</td>
-					<td><x-ui-button appearance="accent" variant="brand" size="s" label="Button" /></td>
-					<td><pre>@php echo htmlspecialchars('size="s"'); @endphp</pre></td>
+					<td><x-ui-button appearance="solid" theme="primary" size="sm" label="Button" /></td>
+					<td><pre>@php echo htmlspecialchars('size="sm"'); @endphp</pre></td>
 				</tr>
 				<tr>
 					<td>Medium</td>
-					<td><x-ui-button appearance="accent" variant="brand" size="m" label="Button" /></td>
-					<td><pre>@php echo htmlspecialchars('size="m"'); @endphp</pre></td>
+					<td><x-ui-button appearance="solid" theme="primary" label="Button" /></td>
+					<td></td>
 				</tr>
 				<tr>
 					<td>Large</td>
-					<td><x-ui-button appearance="accent" variant="brand" size="l" label="Button" /></td>
-					<td><pre>@php echo htmlspecialchars('size="l"'); @endphp</pre></td>
-				</tr>
-				<tr>
-					<td>Extra large</td>
-					<td><x-ui-button appearance="accent" variant="brand" size="xl" label="Button" /></td>
-					<td><pre>@php echo htmlspecialchars('size="xl"'); @endphp</pre></td>
+					<td><x-ui-button appearance="solid" theme="primary" size="lg" label="Button" /></td>
+					<td><pre>@php echo htmlspecialchars('size="lg"'); @endphp</pre></td>
 				</tr>
 			</tbody>
 		</table>

@@ -1,30 +1,66 @@
 import axios from 'axios';
-import { EventEmitter, element, attributes, addSpinner, translate } from '../helpers.js';
+import { Datepicker, Dialog as BootstrapDialog, Drawer as BootstrapDrawer, Menu } from 'bootstrap';
+import { EventEmitter, addSpinner, translate } from '../helpers.js';
 
 import button from '../ui-components/button.js';
 import callout from '../ui-components/callout.js';
 
-/**
- * wa-select / wa-dropdown emit the same wa-show / wa-hide events as dialogs.
- * Those bubble, so OverlayLoader must ignore events that did not originate
- * on the overlay host — otherwise picking a select option closes the modal.
- */
-function isHostEvent(event, host) {
-	return event.target === host;
+function pluginFor(kind) {
+	return kind === 'drawer' ? BootstrapDrawer : BootstrapDialog;
 }
 
-export function overlayShell(tagName, data = {}) {
+function eventName(kind, name) {
+	return `${name}.bs.${kind}`;
+}
+
+function isOverlayElement(node, kind) {
+	return node instanceof HTMLDialogElement && node.classList.contains(kind);
+}
+
+export function overlayShell(kind, data = {}) {
 	data = {
 		label: '',
+		placement: 'end',
 		...data,
 	};
 
-	return element(`<${tagName}${attributes(data)}></${tagName}>`);
+	const dialog = document.createElement('dialog');
+	dialog.className = kind === 'drawer' ? `drawer drawer-${data.placement}` : 'dialog';
+
+	if (data.label) {
+		dialog.setAttribute('aria-label', data.label);
+	}
+
+	const header = document.createElement('div');
+	header.className = kind === 'drawer' ? 'drawer-header' : 'dialog-header';
+
+	const title = document.createElement(kind === 'drawer' ? 'h5' : 'h1');
+	title.className = kind === 'drawer' ? 'drawer-title' : 'dialog-title';
+	title.textContent = data.label || '';
+	header.appendChild(title);
+
+	const close = document.createElement('button');
+	close.type = 'button';
+	close.className = 'btn-close';
+	close.setAttribute('data-bs-dismiss', kind);
+	close.setAttribute('aria-label', translate('klementine-ui::components.overlay.close', 'Close'));
+	header.appendChild(close);
+
+	const body = document.createElement('div');
+	body.className = kind === 'drawer' ? 'drawer-body' : 'dialog-body';
+
+	dialog.append(header, body);
+
+	dialog.appendContent = (node) => {
+		body.appendChild(node);
+	};
+
+	return dialog;
 }
 
 export default class OverlayLoader {
 	#events = new EventEmitter();
-	#tagName;
+	#kind;
 	#globalKey;
 	#cssPrefix;
 
@@ -34,7 +70,7 @@ export default class OverlayLoader {
 		this.overlayElement = null;
 		this.loadingOverlay = null;
 
-		this.#tagName = config.tagName || 'wa-dialog';
+		this.#kind = config.kind || 'dialog';
 		this.#globalKey = config.globalKey || 'ActiveOverlayInstance';
 		this.#cssPrefix = config.cssPrefix || 'overlay';
 	}
@@ -78,96 +114,94 @@ export default class OverlayLoader {
 			}
 
 			const overlayEl = this.overlayElement;
-			const onHide = (event) => {
-				if (!isHostEvent(event, overlayEl)) {
-					return;
-				}
-
-				overlayEl.removeEventListener('wa-after-hide', onHide);
+			const hiddenEvent = eventName(this.#kind, 'hidden');
+			const onHide = () => {
+				overlayEl.removeEventListener(hiddenEvent, onHide);
 				resolve();
 			};
 
-			overlayEl.addEventListener('wa-after-hide', onHide);
-			overlayEl.open = false;
+			overlayEl.addEventListener(hiddenEvent, onHide);
+			pluginFor(this.#kind).getOrCreateInstance(overlayEl).hide();
 		});
 	}
 
 	_applyOptions(overlayEl, options) {
-		if (options.autoclose) {
-			overlayEl.lightDismiss = true;
-		}
-
 		if (!options.animations) {
-			overlayEl.style.setProperty('--show-duration', '0ms');
-			overlayEl.style.setProperty('--hide-duration', '0ms');
-		}
-	}
-
-	_getShellData(options = {}) {
-		const data = { label: this.caption };
-
-		if (options.autoclose) {
-			data['light-dismiss'] = true;
+			overlayEl.classList.add(this.#kind === 'drawer' ? 'drawer-instant' : 'dialog-instant');
 		}
 
-		return data;
+		const instance = pluginFor(this.#kind).getOrCreateInstance(overlayEl, {
+			backdrop: options.autoclose ? true : 'static',
+		});
+
+		return instance;
 	}
 
-	#parseResponse(htmlString, options) {
+	_getShellData() {
+		return { label: this.caption };
+	}
+
+	#parseResponse(htmlString) {
 		const template = document.createElement('template');
 		template.innerHTML = htmlString.trim();
 
-		const existingOverlay = template.content.querySelector(this.#tagName);
+		const existingOverlay = template.content.querySelector(`dialog.${this.#kind}`);
 
 		if (existingOverlay) {
 			return existingOverlay;
 		}
 
-		// 3. Update internal call
-		const overlayEl = overlayShell(this.#tagName, this._getShellData(options));
+		const overlayEl = overlayShell(this.#kind, this._getShellData());
 
 		while (template.content.firstChild) {
-			overlayEl.appendChild(template.content.firstChild);
+			overlayEl.appendContent(template.content.firstChild);
 		}
 
 		return overlayEl;
 	}
 
 	#buildErrorOverlay(message) {
-		const overlayEl = overlayShell(this.#tagName, {
+		const overlayEl = overlayShell(this.#kind, {
 			label: translate('klementine-ui::components.overlay.error_title', 'Error'),
 		});
-		overlayEl.appendChild(callout({ message, variant: 'danger' }));
+		overlayEl.appendContent(callout({ message, theme: 'danger' }));
 
-		const closeBtn = button({
+		const footer = document.createElement('div');
+		footer.className = this.#kind === 'drawer' ? 'drawer-footer' : 'dialog-footer';
+		footer.appendChild(button({
 			label: translate('klementine-ui::components.overlay.close', 'Close'),
-			variant: 'brand',
-			[`data-${this.#cssPrefix}`]: 'close',
-		});
-
-		closeBtn.slot = 'footer';
-		overlayEl.appendChild(closeBtn);
+			theme: 'primary',
+			'data-bs-dismiss': this.#kind,
+		}));
+		overlayEl.appendChild(footer);
 
 		return overlayEl;
 	}
 
-	#mountOverlay(overlayEl, urlOrElement, options) {
+	#initInjectedUi(overlayEl) {
+		if (window.Alpine) {
+			window.Alpine.initTree(overlayEl);
+		}
+
+		overlayEl.querySelectorAll('[data-bs-toggle="datepicker"]').forEach((element) => {
+			Datepicker.getOrCreateInstance(element);
+		});
+
+		overlayEl.querySelectorAll('[data-bs-toggle="menu"]').forEach((element) => {
+			Menu.getOrCreateInstance(element);
+		});
+	}
+
+	#mountOverlay(overlayEl, urlOrElement) {
 		if (this.id) {
 			overlayEl.classList.add(`${this.#cssPrefix}--${this.id}`);
 		}
 
 		this.overlayElement = overlayEl;
-		this._applyOptions(overlayEl, options);
 
 		return new Promise((resolve) => {
-			overlayEl.addEventListener('wa-after-show', (event) => {
-				if (!isHostEvent(event, overlayEl)) {
-					return;
-				}
-
-				if (window.Alpine) {
-					window.Alpine.initTree(overlayEl);
-				}
+			overlayEl.addEventListener(eventName(this.#kind, 'shown'), () => {
+				this.#initInjectedUi(overlayEl);
 
 				document.dispatchEvent(
 					new CustomEvent('app:contentLoad', {
@@ -176,13 +210,9 @@ export default class OverlayLoader {
 				);
 
 				resolve(overlayEl);
-			});
+			}, { once: true });
 
-			overlayEl.addEventListener('wa-after-hide', (event) => {
-				if (!isHostEvent(event, overlayEl)) {
-					return;
-				}
-
+			overlayEl.addEventListener(eventName(this.#kind, 'hidden'), () => {
 				this.trigger('close');
 				window[this.#globalKey] = null;
 
@@ -226,16 +256,16 @@ export default class OverlayLoader {
 						}
 
 						if (!overlayEl) {
-							overlayEl = this.#parseResponse(htmlString, options);
+							overlayEl = this.#parseResponse(htmlString);
 						}
 
 						document.body.appendChild(overlayEl);
 					} else if (urlOrElement instanceof HTMLElement) {
-						if (urlOrElement.localName === this.#tagName) {
+						if (isOverlayElement(urlOrElement, this.#kind)) {
 							overlayEl = urlOrElement;
 						} else {
-							overlayEl = overlayShell(this.#tagName, this._getShellData(options));
-							overlayEl.appendChild(urlOrElement);
+							overlayEl = overlayShell(this.#kind, this._getShellData());
+							overlayEl.appendContent(urlOrElement);
 							document.body.appendChild(overlayEl);
 						}
 					} else {
@@ -243,10 +273,9 @@ export default class OverlayLoader {
 						return;
 					}
 
-					const mountPromise = this.#mountOverlay(overlayEl, urlOrElement, options);
-
-					await customElements.whenDefined(this.#tagName);
-					overlayEl.open = true;
+					const mountPromise = this.#mountOverlay(overlayEl, urlOrElement);
+					const instance = this._applyOptions(overlayEl, options);
+					await instance.show();
 
 					resolve(await mountPromise);
 				} catch (e) {

@@ -1,56 +1,51 @@
 @props([
 	'label' => '',
+	'id' => null,
+	'hint' => null,
+	'placeholder' => null,
+	'name' => '',
 ])
 
 @php
-	$classes = [];
-
-	if (!$label) {
-		$attributes = $attributes->merge([
-			'class' => 'no-label-text'
-		]);
+	if (!$id) {
+		$id = 'sel'.uniqid();
 	}
 @endphp
 
-<div class="form-element">
-	<wa-select label="{{ $label }}" {{$attributes}}>
-		@if($startIcon)
-			<span slot="start">
-				<x-ui-icon name="{{$startIcon}}" />
-			</span>
-		@endif
-		@if($endIcon)
-			<span slot="end">
-				<x-ui-icon name="{{$endIcon}}" />
-			</span>
-		@endif
-		@foreach ($options as $item)
-			@if (method_exists($item, 'options'))
-				<small>{{$item->label}}</small>
+<div class="form-field">
+	@if ($label)
+		<x-ui-label :text="$label" :required="$required" :for="$id" />
+	@endif
 
-				@foreach ($item->options() as $option)
-					<wa-option value="{{$option->value}}" {{$option->disabled ? 'disabled':''}} {{$option->selected?'selected':''}}>
-						@if($option->image)
-							<img slot="start" src="{{ $option->image }}" alt="">
-						@endif
-						
-						{{$option->label}}
-					</wa-option>
-				@endforeach
-
-				@if(!$loop->last)
-					<wa-divider></wa-divider>
-				@endif
-			@else
-				<wa-option value="{{$item->value}}" {{$item->disabled ? 'disabled':''}} {{$item->selected?'selected':''}}>
-					@if($item->image)
-						<img slot="start" src="{{ $item->image }}" alt="">
-					@endif
-					
-					{{$item->label}}
-				</wa-option>
+	@if ($startIcon || $endIcon)
+		<div class="form-control form-adorn">
+			@if($startIcon)
+				<x-ui-icon :name="$startIcon" />
 			@endif
-		@endforeach
-	</wa-select>
-</div>
+			<select id="{{ $id }}" @if($name) name="{{ $name }}" @endif {{ $attributes->class(['form-ghost'])->except(['hint', 'placeholder']) }} @required($required)>
+				@if($placeholder)
+					<option value="">{{ $placeholder }}</option>
+				@endif
+				@include('klementine-ui::partials.select-options', ['options' => $options])
+			</select>
+			@if($endIcon)
+				<x-ui-icon :name="$endIcon" />
+			@endif
+		</div>
+	@else
+		<select id="{{ $id }}" @if($name) name="{{ $name }}" @endif {{ $attributes->class(['form-control'])->except(['hint', 'placeholder']) }} @required($required)>
+			@if($placeholder)
+				<option value="">{{ $placeholder }}</option>
+			@endif
+			@include('klementine-ui::partials.select-options', ['options' => $options])
+		</select>
+	@endif
 
+	@if ($hint)
+		<div class="form-text">{{ $hint }}</div>
+	@endif
+
+	@if ($name)
+		<div class="invalid-feedback" data-field-message="{{ $name }}"></div>
+	@endif
+</div>

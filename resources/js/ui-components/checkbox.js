@@ -5,11 +5,14 @@ export default function checkbox(data = {}) {
 		label: '',
 		value: '1',
 		checked: false,
+		id: `chk${Math.random().toString(36).slice(2)}`,
 		...data,
 	};
 
 	const blacklist = ['label'];
-	const htmlString = `<wa-checkbox${attributes(data, blacklist)}>${data.label}</wa-checkbox>`;
+	const checked = data.checked ? ' checked' : '';
 
-	return element(htmlString);
+	return element(
+		`<div class="form-field"><input type="checkbox" class="check"${checked}${attributes(data, blacklist)}>${data.label ? `<label for="${data.id}">${data.label}</label>` : ''}</div>`,
+	);
 }

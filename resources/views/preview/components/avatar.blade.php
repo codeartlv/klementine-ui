@@ -5,11 +5,6 @@
 	</div>
 
 	<table class="component-table">
-		<thead>
-			<tr>
-				<th>Style</th>
-			</tr>
-		</thead>
 		<tbody>
 			<tr>
 				<td>Simple avatar with image</td>
@@ -23,10 +18,10 @@
 			<tr>
 				<td>Avatar with initials</td>
 				<td>
-					<x-ui-avatar initials="WA"/>
+					<x-ui-avatar initials="BS"/>
 				</td>
 				<td>
-					<pre>@php echo htmlspecialchars('initials="WA"'); @endphp</pre>
+					<pre>@php echo htmlspecialchars('initials="BS"'); @endphp</pre>
 				</td>
 			</tr>
 		</tbody>

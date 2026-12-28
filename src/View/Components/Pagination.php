@@ -14,10 +14,9 @@ class Pagination extends Component
 		public ?int $page = null,
 		public ?int $pageSize = null,
 		public ?string $hrefTemplate = null,
-		public string $appearance = 'outlined',
-		public string $format = 'standard',
-		public ?int $siblingCount = null,
-		public ?int $boundaryCount = null,
+		public string $theme = 'primary',
+		public string $size = '',
+		public ?int $siblingCount = 1,
 		public bool $withEdges = false,
 		public bool $withoutNav = false,
 		public bool $withSummary = false,
@@ -32,12 +31,10 @@ class Pagination extends Component
 		$this->total ??= 0;
 		$this->page ??= 1;
 		$this->pageSize ??= 15;
+		$this->siblingCount ??= 1;
 		$this->label ??= __('klementine-ui::components.pagination.label');
 	}
 
-	/**
-	 * Skip output when a single page would be hidden.
-	 */
 	public function shouldRender(): bool
 	{
 		if (!$this->hideSinglePage) {
@@ -45,6 +42,68 @@ class Pagination extends Component
 		}
 
 		return (int) $this->total > (int) $this->pageSize;
+	}
+
+	public function lastPage(): int
+	{
+		if ((int) $this->pageSize < 1) {
+			return 1;
+		}
+
+		return max(1, (int) ceil($this->total / $this->pageSize));
+	}
+
+	/**
+	 * @return list<int|string>
+	 */
+	public function pages(): array
+	{
+		$last = $this->lastPage();
+		$current = max(1, min((int) $this->page, $last));
+		$sibling = max(0, (int) $this->siblingCount);
+		$pages = [];
+
+		$start = max(1, $current - $sibling);
+		$end = min($last, $current + $sibling);
+
+		if ($this->withEdges && $start > 1) {
+			$pages[] = 1;
+			if ($start > 2) {
+				$pages[] = '…';
+			}
+		}
+
+		for ($i = $start; $i <= $end; $i++) {
+			$pages[] = $i;
+		}
+
+		if ($this->withEdges && $end < $last) {
+			if ($end < $last - 1) {
+				$pages[] = '…';
+			}
+			$pages[] = $last;
+		}
+
+		return $pages;
+	}
+
+	public function hrefFor(int $page): string
+	{
+		$template = $this->hrefTemplate ?: '?page={page}';
+
+		return str_replace('{page}', (string) $page, $template);
+	}
+
+	public function summary(): string
+	{
+		if ((int) $this->total < 1) {
+			return '0';
+		}
+
+		$from = (($this->page - 1) * $this->pageSize) + 1;
+		$to = min($this->total, $this->page * $this->pageSize);
+
+		return $from.'–'.$to.' of '.$this->total;
 	}
 
 	/**

@@ -5,23 +5,23 @@
 ])
 
 @php
-$attributes = $attributes->merge(['class' => $span ? 'block' : '']);
-
-if (!$label) {
-	$attributes = $attributes->merge(['class' => 'no-label']);
-}
+	$classes = [
+		'btn-'.$appearance,
+		'theme-'.$theme,
+		$sizeClass,
+		$span ? 'w-100' : null,
+		!$label ? 'btn-icon' : null,
+	];
 @endphp
 
-<wa-button type="{{ $type }}" {{ $attributes }}>
+<button type="{{ $type }}" {{ $attributes->class($classes) }}>
 	@if($icon)
-		<wa-icon slot="start" name="{{ $icon }}"></wa-icon>
+		<x-ui-icon :name="$icon" />
 	@endif
 
 	{{ $label }}
 
 	@if($icon_end)
-		<wa-icon slot="end" name="{{ $icon_end }}"></wa-icon>
+		<x-ui-icon :name="$icon_end" />
 	@endif
-</wa-button>
-
-
+</button>

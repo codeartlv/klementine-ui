@@ -3,20 +3,23 @@
 ])
 
 @php
-
 	if(!$id) {
 		$id = 'inp'.uniqid();
 	}
 @endphp
 
-<div class="form-element">
+<div class="form-field">
 	@if ($label)
 		<x-ui-label :text="$label" :required="$required" :for="$id" />
 	@endif
 
-	<textarea class="form-input" name="{{ $name }}" id="{{$id}}" {{ $attributes }}>{{ $value }}</textarea>
+	<textarea class="form-control" name="{{ $name }}" id="{{ $id }}" @required($required) {{ $attributes }}>{{ $value }}</textarea>
 
 	@if ($hint)
-		<div class="form-hint">{{ $hint }}</div>
+		<div class="form-text">{{ $hint }}</div>
+	@endif
+
+	@if ($name !== '')
+		<div class="invalid-feedback" data-field-message="{{ $name }}"></div>
 	@endif
 </div>

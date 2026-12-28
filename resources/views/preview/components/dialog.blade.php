@@ -22,8 +22,8 @@ dialog.open('/your-endpoint').then((dialogEl) => {
 
 	<x-ui-dialog id="mobile-nav" label="Dialog">
 		<p>This is a standard dialog. You can put any content you want in here!</p>
-		<div slot="footer">
-			<x-ui-button appearance="filled" variant="brand" data-dialog="close" label="Close" />
-		</div>
+		<x-slot:footer>
+			<x-ui-button appearance="solid" theme="primary" data-bs-dismiss="dialog" label="Close" />
+		</x-slot:footer>
 	</x-ui-dialog>
 </div>

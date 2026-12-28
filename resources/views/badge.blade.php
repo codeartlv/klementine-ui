@@ -1,1 +1,1 @@
-<wa-badge {{ $attributes->merge(['class' => '']) }}>{{ $label }}</wa-badge>
+<span {{ $attributes->class(['badge', 'theme-'.$theme, $appearanceClass, $pill ? 'rounded-pill' : null]) }}>{{ $label }}</span>

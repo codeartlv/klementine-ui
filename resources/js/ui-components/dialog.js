@@ -1,7 +1,7 @@
 import OverlayLoader, { overlayShell } from '../lib/overlay-loader.js';
 
 export function dialogShell(data = {}) {
-	return overlayShell('wa-dialog', data);
+	return overlayShell('dialog', data);
 }
 
 export default class Dialog extends OverlayLoader {
@@ -13,7 +13,7 @@ export default class Dialog extends OverlayLoader {
 		};
 
 		super(mergedParams, {
-			tagName: 'wa-dialog',
+			kind: 'dialog',
 			globalKey: 'ActiveDialogInstance',
 			cssPrefix: 'dialog',
 		});

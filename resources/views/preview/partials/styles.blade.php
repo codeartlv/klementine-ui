@@ -6,19 +6,17 @@
 	.container {
 		max-width: 80rem;
 		margin: auto;
+		padding-inline: 1rem;
 	}
 
 	.component-block {
 		margin-bottom: 4rem;
 	}
 
-	.component-block__heading {
-		font-size: 2rem;
-	}
-
 	.page-header {
 		display: flex;
 		justify-content: space-between;
+		align-items: center;
 		margin-bottom: 2rem;
 	}
 
@@ -27,14 +25,14 @@
 	}
 
 	h2 {
-		background: #eee;
+		background: var(--bs-bg-2);
 		padding: 0.5rem;
 		margin-bottom: 3rem;
 	}
 
 	h3 {
 		margin: 0 0 1rem 0;
-		border-bottom: solid 1px #ccc;
+		border-bottom: solid 1px var(--bs-border-color);
 		padding: 0.5rem;
 	}
 
@@ -42,7 +40,7 @@
 		margin-top: 1rem;
 	}
 
-	.wa-stack:not(:last-child) {
+	.preview-stack:not(:last-child) {
 		margin-bottom: 1rem;
 	}
 
@@ -63,17 +61,8 @@
 		vertical-align: middle;
 	}
 
-	table.color-table tbody tr td:nth-child(3),
-	table.color-table tbody tr td:nth-child(4) {
-		width: 1%;
-	}
-
-	table.color-table tbody tr td:first-child {
-		width: 30%;
-	}
-
 	table caption {
-		background: #eee;
+		background: var(--bs-bg-2);
 	}
 
 	table tbody tr td {
@@ -88,9 +77,15 @@
 		margin-bottom: 2rem;
 	}
 
-	.svg-icon {
-		width: 1rem;
-		aspect-ratio: 1/1;
-		fill: currentColor;
+	.icon-grid {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+	}
+
+	.icon-grid span {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
 	}
 </style>

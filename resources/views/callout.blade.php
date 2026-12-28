@@ -1,23 +1,22 @@
-<wa-callout {{$attributes}} variant="{{$variant}}" size="{{$size}}">
+@php
+	$icon = match($theme) {
+		'success' => 'check',
+		'danger' => 'circle-xmark',
+		'warning' => 'exclamation-triangle',
+		default => null,
+	};
+@endphp
+
+<div {{ $attributes->class(['alert', 'theme-'.$theme]) }} role="alert">
+	@if($icon)
+		<x-ui-icon :name="$icon" />
+	@endif
+
 	<div>
-		@php
-			$icon = match($variant) {
-				'success' => 'check',
-				'danger' => 'circle-xmark',
-				'warning' => 'exclamation-triangle',
-				default => null,
-			};
-		@endphp
-
-		@if($icon)
-			<x-ui-icon name="{{ $icon }}" size="{{$size}}" />
+		@if($title)
+			<strong>{{ $title }}</strong>
 		@endif
-
-		<div>
-			@if($title)
-				<strong>{{ $title }}</strong>
-			@endif
-			{{$message}}
-		</div>
+		{{ $message }}
+		{{ $slot }}
 	</div>
-</wa-callout>
+</div>

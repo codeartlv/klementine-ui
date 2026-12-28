@@ -14,7 +14,9 @@ class Datepicker extends Component
 	public function __construct(
 		public string $name = 'date',
 		public ?\DateTime $value = null,
-		public string $displayFormat = 'd.m.Y',
+		public string $label = '',
+		public string $hint = '',
+		public bool $required = false,
 		string|DateTimeInterface|null $min = null,
 		string|DateTimeInterface|null $max = null,
 	) {
@@ -42,7 +44,11 @@ class Datepicker extends Component
 
 		$bound = trim($bound);
 
-		if ($bound === 'today' || preg_match('/^\d{4}-\d{2}-\d{2}$/', $bound) === 1) {
+		if ($bound === 'today') {
+			return now()->toDateString();
+		}
+
+		if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $bound) === 1) {
 			return $bound;
 		}
 

@@ -5,9 +5,18 @@ export default function callout(data = {}) {
 	data = {
 		title: '',
 		message: '',
+		theme: '',
 		variant: '',
-		size: 'm',
 		...data,
+	};
+
+	const themeMap = {
+		brand: 'primary',
+		primary: 'primary',
+		neutral: 'secondary',
+		success: 'success',
+		danger: 'danger',
+		warning: 'warning',
 	};
 
 	const iconMap = {
@@ -16,13 +25,14 @@ export default function callout(data = {}) {
 		warning: 'exclamation-triangle',
 	};
 
-	const iconName = iconMap[data.variant] || null;
-	const blacklist = ['title', 'message', 'size'];
+	const theme = themeMap[data.theme || data.variant] || data.theme || data.variant || 'secondary';
+	const iconName = iconMap[theme] || iconMap[data.variant] || null;
+	const blacklist = ['title', 'message', 'theme', 'variant', 'size'];
 
-	let html = '<div>';
+	let html = '';
 
 	if (iconName) {
-		html += icon({ name: iconName, size: data.size }).outerHTML;
+		html += icon({ name: iconName }).outerHTML;
 	}
 
 	html += '<div>';
@@ -31,7 +41,7 @@ export default function callout(data = {}) {
 		html += `<strong>${data.title}</strong>`;
 	}
 
-	html += `${data.message}</div></div>`;
+	html += `${data.message}</div>`;
 
-	return element(`<wa-callout variant="${data.variant}"${attributes(data, blacklist)}>${html}</wa-callout>`);
+	return element(`<div class="alert theme-${theme}" role="alert"${attributes(data, blacklist)}>${html}</div>`);
 }

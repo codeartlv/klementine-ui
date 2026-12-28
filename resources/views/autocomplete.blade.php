@@ -16,76 +16,63 @@
 	if (!$id) {
 		$id = 'ac'.uniqid();
 	}
-
-	$classes = ['autocomplete'];
-
-	if ($icon_end) {
-		$classes[] = 'has-icon';
-		$classes[] = 'has-end-icon';
-	}
-
-	if (!$label) {
-		$attributes = $attributes->merge([
-			'class' => 'no-label-text',
-		]);
-	}
-
-	if ($required) {
-		$attributes = $attributes->merge([
-			'class' => 'required',
-		]);
-	}
-
-	$attributes = $attributes->merge([
-		'autocomplete' => 'off',
-	]);
 @endphp
 
 <div
-	class="form-element {{ implode(' ', $classes) }}"
+	class="form-field autocomplete"
 	x-data="autocomplete({{ \Illuminate\Support\Js::from($source) }}, {{ (int) $minLength }}, {{ \Illuminate\Support\Js::from(__('klementine-ui::components.autocomplete.no_results')) }}, {{ $lookup ? 'true' : 'false' }}, {{ \Illuminate\Support\Js::from($lookup ? (string) $value : '') }})"
 >
+	@if ($label)
+		<x-ui-label :text="$label" :required="$required" :for="$id" />
+	@endif
+
 	<div class="autocomplete__field">
 		@if ($lookup)
 			<input type="hidden" name="{{ $name }}" value="{{ $value }}" x-ref="value">
 		@endif
 
-		<wa-input
-			x-ref="field"
-			{{ $attributes }}
-			label="{{ $label }}"
-			@unless ($lookup) name="{{ $name }}" @endunless
-			value="{{ $lookup ? '' : $value }}"
-			id="{{ $id }}"
-			@if ($required) required @endif
-		>
+		<div class="form-control form-adorn">
 			@if ($icon)
-				<wa-icon slot="start" name="{{ $icon }}"></wa-icon>
+				<x-ui-icon :name="$icon" />
 			@endif
 
+			<input
+				x-ref="field"
+				{{ $attributes->class(['form-ghost']) }}
+				type="text"
+				autocomplete="off"
+				@unless ($lookup) name="{{ $name }}" @endunless
+				value="{{ $lookup ? '' : $value }}"
+				id="{{ $id }}"
+				@required($required)
+			>
+
 			@if ($icon_end)
-				<wa-icon slot="end" name="{{ $icon_end }}"></wa-icon>
+				<x-ui-icon :name="$icon_end" />
 			@endif
 
 			@if ($lookup)
 				<button
-					slot="end"
 					type="button"
-					class="autocomplete__clear"
+					class="btn-icon autocomplete__clear"
 					@if ($value === '') hidden @endif
 					x-bind:hidden="selectedId === ''"
 					x-on:click="clearSelection()"
 					aria-label="{{ __('klementine-ui::components.autocomplete.clear') }}"
 				>
-					<wa-icon name="close"></wa-icon>
+					<x-ui-icon name="close" />
 				</button>
 			@endif
-		</wa-input>
+		</div>
 
 		<div class="autocomplete__results" x-ref="results"></div>
 	</div>
 
 	@if ($hint)
-		<div class="form-hint">{{ $hint }}</div>
+		<div class="form-text">{{ $hint }}</div>
+	@endif
+
+	@if ($name !== '')
+		<div class="invalid-feedback" data-field-message="{{ $name }}"></div>
 	@endif
 </div>

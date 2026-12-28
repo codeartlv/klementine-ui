@@ -1,12 +1,7 @@
-wa-button {
-	&.block {
-		width: 100%;
-	}
-
-	&.no-label {
-		wa-icon {
-			margin-inline-end: 0 !important;
-		}
-	}
+.btn-solid.is-loading,
+.btn-outline.is-loading,
+.btn-subtle.is-loading,
+.btn-text.is-loading {
+	pointer-events: none;
+	opacity: 0.75;
 }
-

@@ -7,12 +7,20 @@ use Illuminate\View\Component;
 class Callout extends Component
 {
 	public function __construct(
-		public ?string $variant = 'neutral',
-		public ?string $size = 'm',
+		public ?string $theme = 'secondary',
+		public ?string $variant = null,
+		public ?string $size = null,
 		public ?string $type = null,
 		public ?string $message = null,
 		public ?string $title = null,
 	) {
+		if ($this->variant) {
+			$this->theme = match ($this->variant) {
+				'brand', 'primary' => 'primary',
+				'neutral' => 'secondary',
+				default => $this->variant,
+			};
+		}
 	}
 
 	/**

@@ -6,14 +6,9 @@
 	position: absolute;
 	z-index: 30;
 	inset-inline: 0;
-	margin-top: var(--wa-space-2xs);
+	margin-top: 0.25rem;
 }
 
-/*
- * Dialogs and drawers clip absolute children. A popover lifts the same results
- * box into the top layer; JS positions it under the owning wa-input so several
- * autocompletes in one dialog cannot steal each other's anchors.
- */
 .autocomplete__results:popover-open {
 	position: fixed;
 	inset: auto;
@@ -29,13 +24,13 @@
 	max-height: 16rem;
 	overflow-y: auto;
 	margin: 0;
-	padding: var(--wa-space-2xs);
+	padding: 0.25rem;
 	list-style: none;
-	background-color: var(--wa-color-surface-raised);
-	color: var(--wa-color-text-normal);
-	border: 1px solid var(--wa-color-neutral-border-quiet);
-	border-radius: var(--wa-border-radius-m);
-	box-shadow: var(--wa-shadow-m);
+	background-color: var(--bs-bg-body);
+	color: var(--bs-fg-body);
+	border: 1px solid var(--bs-border-color);
+	border-radius: var(--bs-border-radius, 0.375rem);
+	box-shadow: var(--bs-box-shadow, 0 0.5rem 1rem rgb(0 0 0 / 0.15));
 }
 
 .autocomplete__list[hidden] {
@@ -45,18 +40,17 @@
 .autocomplete__item {
 	display: flex;
 	flex-direction: column;
-	gap: var(--wa-space-3xs);
-	padding: var(--wa-space-xs) var(--wa-space-s);
-	border-radius: var(--wa-border-radius-s);
+	gap: 0.125rem;
+	padding: 0.375rem 0.5rem;
+	border-radius: 0.25rem;
 	cursor: pointer;
-	font-size: var(--wa-font-size-s);
-	line-height: var(--wa-line-height-condensed);
+	font-size: 0.875rem;
 }
 
 .autocomplete__item[aria-selected='true'],
 .autocomplete__item:hover {
-	background-color: var(--wa-color-brand-fill-quiet);
-	color: var(--wa-color-brand-on-quiet);
+	background-color: var(--bs-primary-bg-subtle);
+	color: var(--bs-primary-fg-emphasis);
 }
 
 .autocomplete__label {
@@ -67,25 +61,13 @@
 
 .autocomplete__meta,
 .autocomplete__empty {
-	color: var(--wa-color-text-quiet);
-	font-size: var(--wa-font-size-xs);
+	color: var(--bs-fg-2);
+	font-size: 0.75rem;
 }
 
 .autocomplete__empty {
-	padding: var(--wa-space-xs) var(--wa-space-s);
+	padding: 0.375rem 0.5rem;
 	font-style: italic;
-}
-
-.autocomplete__clear {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	margin: 0;
-	padding: 0;
-	border: 0;
-	background: transparent;
-	color: var(--wa-color-text-quiet);
-	cursor: pointer;
 }
 
 .autocomplete__clear[hidden] {

@@ -1,9 +1,5 @@
 import autoComplete from '@tarekraafat/autocomplete.js/dist/autoComplete.js';
 
-// The results sit inside the field, so a scrolling dialog clips them.
-// A popover lifts that same box into the top layer. Position it from the
-// owning wa-input's box — CSS anchors are easy to attach to the wrong
-// field when several autocompletes share one dialog.
 const popoverResults = typeof HTMLElement !== 'undefined'
 	&& typeof HTMLElement.prototype.showPopover === 'function';
 let anchorSerial = 0;
@@ -26,13 +22,7 @@ export default (source = '', minLength = 1, noResults = '', lookup = false, sele
 			return;
 		}
 
-		await customElements.whenDefined('wa-input');
-
-		if (field.updateComplete) {
-			await field.updateComplete;
-		}
-
-		const input = field.shadowRoot?.querySelector('input');
+		const input = field instanceof HTMLInputElement ? field : field.querySelector('input');
 
 		if (!(input instanceof HTMLInputElement)) {
 			return;
@@ -49,10 +39,10 @@ export default (source = '', minLength = 1, noResults = '', lookup = false, sele
 		if (popoverResults) {
 			this.anchorId = `autocomplete-anchor-${++anchorSerial}`;
 
-			if (!field.id) {
-				field.id = this.anchorId;
+			if (!input.id) {
+				input.id = this.anchorId;
 			} else {
-				this.anchorId = field.id;
+				this.anchorId = input.id;
 			}
 
 			results.setAttribute('anchor', this.anchorId);
@@ -138,7 +128,7 @@ export default (source = '', minLength = 1, noResults = '', lookup = false, sele
 							return;
 						}
 
-						field.value = '';
+						input.value = '';
 					},
 				},
 			},
@@ -223,10 +213,7 @@ export default (source = '', minLength = 1, noResults = '', lookup = false, sele
 			next = stored != null && String(stored) !== '' ? String(stored) : String(suggestion.value ?? '');
 		}
 
-		const field = this.$refs.field;
-		field.value = next;
-
-		const input = field.shadowRoot?.querySelector('input');
+		const input = this.inputEl;
 
 		if (input instanceof HTMLInputElement) {
 			input.value = next;
@@ -241,9 +228,6 @@ export default (source = '', minLength = 1, noResults = '', lookup = false, sele
 		}
 	},
 
-	/**
-	 * Notify listeners with the chosen label and any custom entry data.
-	 */
 	emitSelect(value, data) {
 		const payload = {
 			value: value == null ? '' : String(value),
@@ -256,8 +240,7 @@ export default (source = '', minLength = 1, noResults = '', lookup = false, sele
 	clearSelection() {
 		this.forget();
 
-		const field = this.$refs.field;
-		const input = field?.shadowRoot?.querySelector('input');
+		const input = this.inputEl;
 
 		if (input instanceof HTMLInputElement) {
 			input.value = '';
@@ -272,24 +255,20 @@ export default (source = '', minLength = 1, noResults = '', lookup = false, sele
 			this.$refs.value.value = '';
 		}
 
-		const field = this.$refs.field;
+		const input = this.inputEl;
 
-		if (field) {
-			field.value = '';
+		if (input instanceof HTMLInputElement) {
+			input.value = '';
+			input.readOnly = false;
 		}
 
 		this.$dispatch('autocomplete-clear');
-
-		const input = field?.shadowRoot?.querySelector('input');
-
-		if (input instanceof HTMLInputElement) {
-			input.readOnly = false;
-		}
 	},
 
 	syncResultsPosition() {
-		const field = this.$refs.field;
+		const input = this.inputEl;
 		const results = this.$refs.results;
+		const field = input?.closest('.autocomplete__field') || input;
 
 		if (!(field instanceof HTMLElement) || !(results instanceof HTMLElement)) {
 			return;
@@ -309,9 +288,9 @@ export default (source = '', minLength = 1, noResults = '', lookup = false, sele
 
 	presentResults() {
 		const results = this.$refs.results;
-		const field = this.$refs.field;
+		const input = this.inputEl;
 
-		if (!(results instanceof HTMLElement) || !(field instanceof HTMLElement)) {
+		if (!(results instanceof HTMLElement) || !(input instanceof HTMLElement)) {
 			return;
 		}
 

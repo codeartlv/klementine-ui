@@ -53,7 +53,12 @@ $placeholder = $limit === 1 ? __('klementine-ui::components.uploader.upload_plac
 						</div>
 					</div>
 
-					<div class="upload-file__menu" data-role="menu"></div>
+					<div class="upload-file__menu">
+						<button type="button" class="btn-icon theme-secondary" data-bs-toggle="menu" aria-label="File actions">
+							<x-ui-icon name="three-dots" />
+						</button>
+						<div class="menu" data-role="menu"></div>
+					</div>
 				</header>
 			</div>
 		</div>

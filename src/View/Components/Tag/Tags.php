@@ -9,7 +9,7 @@ class Tags extends Component
 	public function __construct(
 		public ?string $label = '',
 		public ?string $name = 'field',
-		public ?string $source,
+		public ?string $source = null,
 		public array $value = [],
 		public bool $required = false,
 	) {

@@ -30,27 +30,7 @@
 	</div>
 
 	<div class="subcomponent">
-		<h3>Compact</h3>
-		<x-ui-pagination :total="237" :page="1" :page-size="10" format="compact" with-summary href-template="?page={page}" />
-	</div>
-
-	<div class="subcomponent">
-		<table class="component-table">
-			<caption>Appearance</caption>
-			<tbody>
-				<tr>
-					<td>Outlined</td>
-					<td><x-ui-pagination :total="80" :page="2" :page-size="10" appearance="outlined" href-template="?page={page}" /></td>
-				</tr>
-				<tr>
-					<td>Filled</td>
-					<td><x-ui-pagination :total="80" :page="2" :page-size="10" appearance="filled" href-template="?page={page}" /></td>
-				</tr>
-				<tr>
-					<td>Plain</td>
-					<td><x-ui-pagination :total="80" :page="2" :page-size="10" appearance="plain" href-template="?page={page}" /></td>
-				</tr>
-			</tbody>
-		</table>
+		<h3>Small</h3>
+		<x-ui-pagination :total="237" :page="1" :page-size="10" size="sm" with-summary href-template="?page={page}" />
 	</div>
 </div>

@@ -1,5 +1,3 @@
-<div {{$attributes->merge([
-	'class' => 'form-group',
-])}}>
+<div {{ $attributes->class(['form-group']) }}>
 	{{ $slot }}
 </div>
