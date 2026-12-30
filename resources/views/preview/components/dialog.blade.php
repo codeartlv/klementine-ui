@@ -20,7 +20,7 @@ dialog.open('/your-endpoint').then((dialogEl) => {
 		<a href="javascript:;" x-data="dialog(document.getElementById('mobile-nav'), 'Caption')">Open dialog from element</a>
 	</p>
 
-	<x-ui-dialog id="mobile-nav" label="Dialog">
+	<x-ui-dialog id="mobile-nav" label="Dialog" scrollable>
 		<p>This is a standard dialog. You can put any content you want in here!</p>
 		<x-slot:footer>
 			<x-ui-button appearance="solid" theme="primary" data-bs-dismiss="dialog" label="Close" />

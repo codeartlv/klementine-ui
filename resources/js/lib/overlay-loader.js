@@ -21,11 +21,16 @@ export function overlayShell(kind, data = {}) {
 	data = {
 		label: '',
 		placement: 'end',
+		scrollable: false,
 		...data,
 	};
 
 	const dialog = document.createElement('dialog');
 	dialog.className = kind === 'drawer' ? `drawer drawer-${data.placement}` : 'dialog';
+
+	if (kind === 'dialog' && data.scrollable) {
+		dialog.classList.add('dialog-scrollable');
+	}
 
 	if (data.label) {
 		dialog.setAttribute('aria-label', data.label);
@@ -128,6 +133,10 @@ export default class OverlayLoader {
 	_applyOptions(overlayEl, options) {
 		if (!options.animations) {
 			overlayEl.classList.add(this.#kind === 'drawer' ? 'drawer-instant' : 'dialog-instant');
+		}
+
+		if (this.#kind === 'dialog' && options.scrollable) {
+			overlayEl.classList.add('dialog-scrollable');
 		}
 
 		const instance = pluginFor(this.#kind).getOrCreateInstance(overlayEl, {

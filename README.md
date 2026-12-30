@@ -322,6 +322,17 @@ Uses Bootstrap Datepicker. The field submits an ISO date (`YYYY-MM-DD`).
 ```
 
 ```blade
+<x-ui-dialog label="Edit" scrollable>
+    ...
+</x-ui-dialog>
+```
+
+| Prop / attribute | Description                          |
+| ---------------- | ------------------------------------ |
+| `label`          | Dialog title                         |
+| `scrollable`     | Scroll the body while header and footer stay fixed |
+
+```blade
 <a href="#" x-data="dialog('{{ route('items.edit', $item) }}', 'Edit item')">
     Edit
 </a>

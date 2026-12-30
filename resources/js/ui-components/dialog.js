@@ -9,6 +9,7 @@ export default class Dialog extends OverlayLoader {
 		const mergedParams = {
 			id: 'dialog',
 			caption: 'Dialog',
+			scrollable: false,
 			...params,
 		};
 
@@ -17,5 +18,24 @@ export default class Dialog extends OverlayLoader {
 			globalKey: 'ActiveDialogInstance',
 			cssPrefix: 'dialog',
 		});
+
+		this.scrollable = Boolean(mergedParams.scrollable);
+	}
+
+	_getShellData() {
+		return {
+			...super._getShellData(),
+			scrollable: this.scrollable,
+		};
+	}
+
+	_applyOptions(overlayEl, options) {
+		const instance = super._applyOptions(overlayEl, options);
+
+		if (options.scrollable ?? this.scrollable) {
+			overlayEl.classList.add('dialog-scrollable');
+		}
+
+		return instance;
 	}
 }

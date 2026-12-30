@@ -1,8 +1,9 @@
 @props([
 	'label' => null,
+	'scrollable' => true,
 ])
 
-<dialog {{ $attributes->class(['dialog']) }} @if($label) aria-label="{{ $label }}" @endif>
+<dialog {{ $attributes->class(['dialog', 'dialog-scrollable' => $scrollable]) }} @if($label) aria-label="{{ $label }}" @endif>
 	@if($label || isset($headerActions))
 		<div class="dialog-header">
 			@if($label)
