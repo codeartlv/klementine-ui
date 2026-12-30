@@ -21,7 +21,7 @@ export function overlayShell(kind, data = {}) {
 	data = {
 		label: '',
 		placement: 'end',
-		scrollable: false,
+		scrollable: true,
 		...data,
 	};
 
@@ -240,6 +240,7 @@ export default class OverlayLoader {
 		options = {
 			animations: true,
 			autoclose: false,
+			scrollable: this.#kind === 'dialog',
 			...options,
 		};
 

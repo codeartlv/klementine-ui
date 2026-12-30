@@ -12,6 +12,10 @@
 	transition: opacity 0.25s ease-in-out;
 }
 
+[data-bs-theme='dark'] .window-overlay {
+	background-color: color-mix(in oklch, var(--bs-black) 25%, transparent);
+}
+
 @starting-style {
 	.window-overlay {
 		opacity: 0;

@@ -9,7 +9,7 @@ export default class Dialog extends OverlayLoader {
 		const mergedParams = {
 			id: 'dialog',
 			caption: 'Dialog',
-			scrollable: false,
+			scrollable: true,
 			...params,
 		};
 

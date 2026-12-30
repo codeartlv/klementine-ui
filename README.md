@@ -322,7 +322,7 @@ Uses Bootstrap Datepicker. The field submits an ISO date (`YYYY-MM-DD`).
 ```
 
 ```blade
-<x-ui-dialog label="Edit" scrollable>
+<x-ui-dialog label="Edit">
     ...
 </x-ui-dialog>
 ```
@@ -330,7 +330,7 @@ Uses Bootstrap Datepicker. The field submits an ISO date (`YYYY-MM-DD`).
 | Prop / attribute | Description                          |
 | ---------------- | ------------------------------------ |
 | `label`          | Dialog title                         |
-| `scrollable`     | Scroll the body while header and footer stay fixed |
+| `scrollable`     | Scroll the body while header and footer stay fixed. Enabled by default. Pass `:scrollable="false"` to disable. |
 
 ```blade
 <a href="#" x-data="dialog('{{ route('items.edit', $item) }}', 'Edit item')">
