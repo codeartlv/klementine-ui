@@ -17,11 +17,13 @@ class Datepicker extends Component
 		public string $label = '',
 		public string $hint = '',
 		public bool $required = false,
+		public string $format = '',
 		string|DateTimeInterface|null $min = null,
 		string|DateTimeInterface|null $max = null,
 	) {
 		$this->min = $this->normalizeBound($min);
 		$this->max = $this->normalizeBound($max);
+		$this->format = trim($this->format);
 	}
 
 	/**

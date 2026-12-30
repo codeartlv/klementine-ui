@@ -281,10 +281,10 @@ The source endpoint should return `{ suggestions: [{ value, data }] }`.
 ### Datepicker
 
 ```blade
-<x-ui-datepicker name="date" label="Date" :value="$date" max="today" />
+<x-ui-datepicker name="date" label="Date" :value="$date" max="today" format="d.m.Y" />
 ```
 
-Uses Bootstrap Datepicker. The field submits an ISO date (`YYYY-MM-DD`).
+Uses Bootstrap Datepicker. The field submits an ISO date (`YYYY-MM-DD`). `format` is the display format (`d.m.Y`, `Y-m-d`, and similar PHP date tokens).
 
 ### Password
 

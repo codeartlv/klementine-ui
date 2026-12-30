@@ -1,9 +1,14 @@
 .ui-pagination {
 	display: flex;
-	flex-direction: column;
-	align-items: flex-end;
-	gap: 0.5rem;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 0.5rem 1rem;
 	margin-block-start: var(--bs-spacer);
+}
+
+.ui-pagination .pagination {
+	margin: 0;
 }
 
 .ui-pagination__summary {

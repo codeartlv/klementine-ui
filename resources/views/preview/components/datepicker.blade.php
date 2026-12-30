@@ -32,5 +32,14 @@
 				<pre>@php echo htmlspecialchars('max="today"'); @endphp</pre>
 			</td>
 		</tr>
+		<tr>
+			<td>Display format</td>
+			<td>
+				<x-ui-datepicker label="Datepicker label" format="d.m.Y" />
+			</td>
+			<td>
+				<pre>@php echo htmlspecialchars('format="d.m.Y"'); @endphp</pre>
+			</td>
+		</tr>
 	</tbody>
 </table>

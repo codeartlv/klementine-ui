@@ -1,5 +1,6 @@
 import axios from 'axios';
-import { Datepicker, Dialog as BootstrapDialog, Drawer as BootstrapDrawer, Menu, Tooltip } from 'bootstrap';
+import { Dialog as BootstrapDialog, Drawer as BootstrapDrawer, Menu, Tooltip } from 'bootstrap';
+import { initDatepicker } from './datepicker.js';
 import { EventEmitter, addSpinner, translate } from '../helpers.js';
 
 import button from '../ui-components/button.js';
@@ -193,7 +194,7 @@ export default class OverlayLoader {
 		}
 
 		overlayEl.querySelectorAll('[data-bs-toggle="datepicker"]').forEach((element) => {
-			Datepicker.getOrCreateInstance(element);
+			initDatepicker(element);
 		});
 
 		overlayEl.querySelectorAll('[data-bs-toggle="menu"]').forEach((element) => {

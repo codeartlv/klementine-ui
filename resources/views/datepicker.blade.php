@@ -1,6 +1,7 @@
 @php
 	$id = $attributes->get('id') ?: 'dp'.uniqid();
 	$iso = $value?->format('Y-m-d') ?? '';
+	$display = ($format && $value) ? $value->format($format) : $iso;
 @endphp
 
 <div class="form-field">
@@ -13,9 +14,10 @@
 		class="form-control"
 		id="{{ $id }}"
 		name="{{ $name }}"
-		value="{{ $iso }}"
+		value="{{ $display }}"
 		data-bs-toggle="datepicker"
 		autocomplete="off"
+		@if ($format) data-date-format="{{ $format }}" @endif
 		@if ($min) data-bs-date-min="{{ $min }}" @endif
 		@if ($max) data-bs-date-max="{{ $max }}" @endif
 		@if ($iso) data-bs-selected-dates='@json([$iso])' @endif

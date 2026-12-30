@@ -1,6 +1,7 @@
 import Alpine from 'alpinejs';
 import axios from 'axios';
-import { Datepicker, Dialog, Drawer, Menu, Tooltip } from 'bootstrap';
+import { Dialog, Drawer, Menu, Tooltip } from 'bootstrap';
+import { initDatepicker } from './lib/datepicker.js';
 import { configureIcons, hydrateIcons } from './ui-components/icon.js';
 
 export class KlementineUI {
@@ -85,7 +86,7 @@ export class KlementineUI {
 		hydrateIcons(root);
 
 		root.querySelectorAll('[data-bs-toggle="datepicker"]').forEach((element) => {
-			Datepicker.getOrCreateInstance(element);
+			initDatepicker(element);
 		});
 
 		root.querySelectorAll('dialog.dialog').forEach((element) => {
@@ -128,4 +129,10 @@ export class KlementineUI {
 	}
 }
 
-export default KlementineUI.getInstance();
+const klementine = KlementineUI.getInstance();
+
+document.querySelectorAll('[data-bs-toggle="datepicker"]').forEach((element) => {
+	initDatepicker(element);
+});
+
+export default klementine;
