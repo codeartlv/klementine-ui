@@ -17,7 +17,7 @@
 		<x-ui-label :text="$label" :required="$required" :for="$id" />
 	@endif
 
-	@if ($icon || $icon_end)
+	@if ($icon || $icon_end || $slot->isNotEmpty())
 		<div class="form-control form-adorn">
 			@if($icon)
 				<x-ui-icon :name="$icon" />
@@ -33,6 +33,7 @@
 			@if($icon_end)
 				<x-ui-icon :name="$icon_end" />
 			@endif
+			{{ $slot }}
 		</div>
 	@else
 		<input

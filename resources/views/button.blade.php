@@ -10,18 +10,35 @@
 		'theme-'.$theme,
 		$sizeClass,
 		$span ? 'w-100' : null,
-		!$label ? 'btn-icon' : null,
+		!$label && $slot->isEmpty() ? 'btn-icon' : null,
 	];
+	$href = $attributes->get('href');
 @endphp
 
-<button type="{{ $type }}" {{ $attributes->class($classes) }}>
-	@if($icon)
-		<x-ui-icon :name="$icon" />
-	@endif
+@if ($href)
+	<a {{ $attributes->class($classes) }}>
+		@if($icon)
+			<x-ui-icon :name="$icon" />
+		@endif
 
-	{{ $label }}
+		{{ $label }}
+		{{ $slot }}
 
-	@if($icon_end)
-		<x-ui-icon :name="$icon_end" />
-	@endif
-</button>
+		@if($icon_end)
+			<x-ui-icon :name="$icon_end" />
+		@endif
+	</a>
+@else
+	<button type="{{ $type }}" {{ $attributes->class($classes) }}>
+		@if($icon)
+			<x-ui-icon :name="$icon" />
+		@endif
+
+		{{ $label }}
+		{{ $slot }}
+
+		@if($icon_end)
+			<x-ui-icon :name="$icon_end" />
+		@endif
+	</button>
+@endif

@@ -12,6 +12,8 @@
 		'document' => 'file-earmark',
 		'exclamation-triangle' => 'exclamation-triangle',
 		'flag-checkered' => 'flag',
+		'expand_more' => 'chevron-down',
+		'more_horiz' => 'three-dots',
 	];
 	$icon = $map[$name] ?? $name;
 @endphp

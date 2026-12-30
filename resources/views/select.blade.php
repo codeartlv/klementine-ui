@@ -26,7 +26,11 @@
 				@if($placeholder)
 					<option value="">{{ $placeholder }}</option>
 				@endif
-				@include('klementine-ui::partials.select-options', ['options' => $options])
+				@if ($slot->isNotEmpty())
+					{{ $slot }}
+				@else
+					@include('klementine-ui::partials.select-options', ['options' => $options])
+				@endif
 			</select>
 			@if($endIcon)
 				<x-ui-icon :name="$endIcon" />
@@ -37,7 +41,11 @@
 			@if($placeholder)
 				<option value="">{{ $placeholder }}</option>
 			@endif
-			@include('klementine-ui::partials.select-options', ['options' => $options])
+			@if ($slot->isNotEmpty())
+				{{ $slot }}
+			@else
+				@include('klementine-ui::partials.select-options', ['options' => $options])
+			@endif
 		</select>
 	@endif
 

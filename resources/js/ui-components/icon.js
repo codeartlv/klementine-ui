@@ -6,6 +6,8 @@ const BOOTSTRAP_MAP = {
 	'circle-xmark': 'x-circle',
 	document: 'file-earmark',
 	'flag-checkered': 'flag',
+	expand_more: 'chevron-down',
+	more_horiz: 'three-dots',
 };
 
 const state = {
