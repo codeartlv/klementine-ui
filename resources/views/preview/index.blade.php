@@ -26,6 +26,7 @@
 			'avatar',
 			'badge',
 			'button',
+			'button-group',
 			'callout',
 			'icon',
 			'spinner',

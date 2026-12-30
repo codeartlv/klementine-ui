@@ -18,7 +18,7 @@ class Badge extends Component
 	{
 		return match ($this->appearance) {
 			'subtle' => 'badge-subtle',
-			'outline', 'outlined' => 'badge-outline',
+			'outline' => 'badge-outline',
 			default => '',
 		};
 	}

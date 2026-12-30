@@ -8,16 +8,15 @@ export default function badge(data = {}) {
 		...data,
 	};
 
-	const appearanceClass = data.appearance === 'outline' || data.appearance === 'outlined'
+	const appearanceClass = data.appearance === 'outline'
 		? ' badge-outline'
 		: data.appearance === 'subtle'
 			? ' badge-subtle'
 			: '';
 	const pillClass = data.pill ? ' rounded-pill' : '';
-	const blacklist = ['label', 'theme', 'appearance', 'variant', 'pill'];
-	const theme = data.theme || data.variant || 'primary';
+	const blacklist = ['label', 'theme', 'appearance', 'pill'];
 
 	return element(
-		`<span class="badge theme-${theme}${appearanceClass}${pillClass}"${attributes(data, blacklist)}>${data.label}</span>`,
+		`<span class="badge theme-${data.theme}${appearanceClass}${pillClass}"${attributes(data, blacklist)}>${data.label}</span>`,
 	);
 }

@@ -6,7 +6,7 @@
 
 @php
 	$classes = [
-		'btn-'.$appearance,
+		$appearanceClass,
 		'theme-'.$theme,
 		$sizeClass,
 		$span ? 'w-100' : null,

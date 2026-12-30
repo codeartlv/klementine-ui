@@ -5,18 +5,8 @@ export default function callout(data = {}) {
 	data = {
 		title: '',
 		message: '',
-		theme: '',
-		variant: '',
+		theme: 'secondary',
 		...data,
-	};
-
-	const themeMap = {
-		brand: 'primary',
-		primary: 'primary',
-		neutral: 'secondary',
-		success: 'success',
-		danger: 'danger',
-		warning: 'warning',
 	};
 
 	const iconMap = {
@@ -25,9 +15,8 @@ export default function callout(data = {}) {
 		warning: 'exclamation-triangle',
 	};
 
-	const theme = themeMap[data.theme || data.variant] || data.theme || data.variant || 'secondary';
-	const iconName = iconMap[theme] || iconMap[data.variant] || null;
-	const blacklist = ['title', 'message', 'theme', 'variant', 'size'];
+	const iconName = iconMap[data.theme] || null;
+	const blacklist = ['title', 'message', 'theme'];
 
 	let html = '';
 
@@ -43,5 +32,5 @@ export default function callout(data = {}) {
 
 	html += `${data.message}</div>`;
 
-	return element(`<div class="alert theme-${theme}" role="alert"${attributes(data, blacklist)}>${html}</div>`);
+	return element(`<div class="alert theme-${data.theme}" role="alert"${attributes(data, blacklist)}>${html}</div>`);
 }

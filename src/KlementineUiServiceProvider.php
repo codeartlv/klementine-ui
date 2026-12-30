@@ -88,6 +88,7 @@ class KlementineUiServiceProvider extends ServiceProvider
 			'form-group' => 'klementine-ui::form-group',
 			'icon' => 'klementine-ui::icon',
 			'spinner' => 'klementine-ui::spinner',
+			'button-group' => 'klementine-ui::button-group',
 			'dialog' => 'klementine-ui::dialog',
 			'drawer' => 'klementine-ui::drawer',
 		];

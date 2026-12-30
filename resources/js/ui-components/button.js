@@ -9,11 +9,9 @@ export default function button(data = {}) {
 		...data,
 	};
 
-	const blacklist = ['label', 'theme', 'appearance', 'variant'];
-	const theme = data.theme || data.variant || 'primary';
-	const appearance = data.appearance || 'solid';
+	const blacklist = ['label', 'theme', 'appearance'];
 
 	return element(
-		`<button type="${data.type}" class="btn-${appearance} theme-${theme}"${attributes(data, blacklist)}>${data.label}</button>`,
+		`<button type="${data.type}" class="btn-${data.appearance} theme-${data.theme}"${attributes(data, blacklist)}>${data.label}</button>`,
 	);
 }

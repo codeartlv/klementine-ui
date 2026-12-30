@@ -7,7 +7,7 @@ use Illuminate\View\Component;
 class Button extends Component
 {
 	public function __construct(
-		public string $type = 'submit',
+		public string $type = 'button',
 		public string $label = '',
 		public bool $span = false,
 		public string $theme = 'primary',
@@ -16,12 +16,17 @@ class Button extends Component
 	) {
 	}
 
+	public function appearanceClass(): string
+	{
+		return 'btn-'.$this->appearance;
+	}
+
 	public function sizeClass(): string
 	{
 		return match ($this->size) {
 			'xs' => 'btn-xs',
-			'sm', 's' => 'btn-sm',
-			'lg', 'l' => 'btn-lg',
+			'sm' => 'btn-sm',
+			'lg' => 'btn-lg',
 			default => '',
 		};
 	}

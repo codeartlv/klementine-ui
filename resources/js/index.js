@@ -1,6 +1,6 @@
 import Alpine from 'alpinejs';
 import axios from 'axios';
-import { Datepicker, Dialog, Drawer, Menu } from 'bootstrap';
+import { Datepicker, Dialog, Drawer, Menu, Tooltip } from 'bootstrap';
 import { configureIcons, hydrateIcons } from './ui-components/icon.js';
 
 export class KlementineUI {
@@ -99,6 +99,10 @@ export class KlementineUI {
 		root.querySelectorAll('[data-bs-toggle="menu"]').forEach((element) => {
 			Menu.getOrCreateInstance(element);
 		});
+
+		root.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((element) => {
+			Tooltip.getOrCreateInstance(element);
+		});
 	}
 
 	start() {
@@ -110,7 +114,7 @@ export class KlementineUI {
 
 		document.addEventListener('htmx:afterSwap', (event) => {
 			const target = event.detail?.target;
-			hydrateIcons(target instanceof Element ? target : document);
+			this.initBootstrap(target instanceof Element ? target : document);
 		});
 
 		Promise.all(this.componentPromises).then(() => {

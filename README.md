@@ -193,11 +193,29 @@ Visual props follow Bootstrap 6: `theme`, `appearance`, `size`.
 | Prop         | Description                          |
 | ------------ | ------------------------------------ |
 | `label`      | Button text                          |
-| `type`       | `button`, `submit`, `reset`          |
+| `type`       | `button` (default), `submit`, `reset` |
 | `theme`      | Bootstrap theme color                |
 | `appearance` | `solid`, `outline`, `subtle`, `text` |
 | `size`       | `xs`, `sm`, `lg`                     |
 | `span`       | Full-width block button              |
+
+### Button group
+
+Renders Bootstrap 6 [button group](https://getbootstrap.com/docs/6.0/components/button-group/) markup.
+
+```blade
+<x-ui-button-group label="View">
+    <x-ui-button type="button" appearance="solid" theme="secondary" label="Board" />
+    <x-ui-button type="button" appearance="outline" theme="secondary" label="List" />
+</x-ui-button-group>
+```
+
+| Prop / attribute | Description                          |
+| ---------------- | ------------------------------------ |
+| `label`          | Accessible name (`aria-label`)       |
+| `size`           | `xs`, `sm`, `lg`                     |
+| `vertical`       | Stack buttons with `.btn-group-vertical` |
+| `divider`        | Add `.btn-group-divider`             |
 
 ### Callout
 
